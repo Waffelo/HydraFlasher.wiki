@@ -30,7 +30,16 @@ What to do: check that the chip is seated correctly (a badly seated chip can ret
 
 Some chips match several flashprog definitions, for example a Winbond W25Q256 matches both `W25Q256FV` and `W25Q256JV_Q`. The card then shows `2 defs match`.
 
-When you start a job on such a chip, HydraFlasher asks which definition to use. **Pick the one printed on the chip.** The choice becomes the chip override, so later jobs don't ask again. If a chip's definitions weren't known yet when you queued its job, the job uses your choice if it fits.
+When you start a job on such a chip, HydraFlasher asks which definition to use. **Pick the one printed on the chip.** The choice becomes the chip override, and HydraFlasher also remembers it for that chip type for the rest of the session, so later jobs don't ask again.
+
+Each job gets the definition that fits **its own** chip, decided when you start or queue it:
+
+1. the chip override, if it's one of this chip's definitions;
+2. otherwise the definition you picked for this chip type earlier;
+3. otherwise auto-detect, if only one definition matches;
+4. otherwise you're asked.
+
+So a [one-by-one](Operations#one-by-one) write or a queue over different chip types never sends one chip's definition to another. If a chip's definitions weren't known yet when you queued its job, the job uses your choice if it fits.
 
 ## Chip override
 

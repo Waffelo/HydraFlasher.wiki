@@ -32,7 +32,7 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 The settings file remembers:
 
 - the port, the speed and the selected socket;
-- the toggles: force, progress, skip verify, verify on Pico, used blocks only and auto-start;
+- the toggles: force, progress, skip verify, verify on Pico, used blocks only and one-by-one;
 - the flashprog path, the last folder and the recent files;
 - the chip names learned from probes.
 

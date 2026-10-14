@@ -1,10 +1,10 @@
 # Production mode
 
-For flashing the same image onto many chips: pick the image once, then every batch runs with one key press, or by itself when you refill the sockets.
+For flashing the same image onto many chips: pick the image once, then every batch runs with one key press.
 
 ## Starting
 
-1. Select the target: **ALL** to flash all four sockets per batch (broadcast), or a single socket.
+1. Select the target: **ALL** to flash all four sockets per batch, or a single socket. With ALL, a batch is a broadcast, or [one-by-one](Operations#one-by-one) if that option is on.
 2. Tick **production mode** and pick the production image.
 3. Confirm. From now on, batches run **without asking again**.
 
@@ -16,12 +16,11 @@ The **write** button becomes **▶ run batch ⏎**, and the footer shows the ima
 2. Press **Enter** (or **▶ run batch**). The batch erases, writes and verifies the image with your current settings.
 3. When it finishes, the log says `Batch #n: … · swap chips`. Swap the chips and repeat.
 
-With **auto-start when all sockets refilled** on, you don't even press Enter: once every socket has been emptied and refilled, and the scan has seen the new chips twice, the next batch starts by itself. Auto-start needs all four sockets filled.
-
 Rules in production mode:
 
 - The image must be **exactly** the chip size. There's no pad/truncate prompt mid-production; prepare the image beforehand.
-- With ALL, all chips must be the same type.
+- With ALL as a broadcast, all chips must be the same type.
+- With ALL and **one-by-one**, a batch writes and verifies each socket in turn, as one job. The chips may differ: a socket whose chip doesn't fit the image fails on its own, counts as failed, and the batch goes on with the others. The batch result then says, for example, `1/3 socket(s) failed (CS1)`.
 - Jobs aren't [queued](Job-Queue) in production mode, so one batch runs at a time.
 
 Untick **production mode** to stop. The log then shows the totals (`n batch(es), ✓ ok ✕ failed`).

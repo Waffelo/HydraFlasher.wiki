@@ -24,7 +24,9 @@ This takes about as long as one chip plus the verifies.
 
 ## Flash different chips, or different images, one after another
 
-The broadcast only works for identical chips and one image. For anything else use the [queue](Job-Queue):
+The broadcast only works for identical chips. **Same image, different chips:** select **ALL**, tick **one-by-one**, press **write** and pick the image. Each socket is written in turn (see [Operations](Operations#one-by-one)).
+
+**Different images or operations:** use the [queue](Job-Queue):
 
 1. Insert all chips first.
 2. Select CS0, **write** image A.
@@ -35,11 +37,11 @@ Don't swap chips while the red warning is shown.
 
 ## Produce many identical boards
 
-Use [Production Mode](Production-Mode) with **ALL** and auto-start:
+Use [Production Mode](Production-Mode) with **ALL**:
 
-1. Select ALL, tick **production mode**, pick the image, tick **auto-start when all sockets refilled**.
-2. Fill the four sockets. The batch starts by itself.
-3. After `swap chips`, take the four chips out and put four new ones in. The next batch starts once all four are seated.
+1. Select ALL, tick **production mode** and pick the image. If your chips aren't all the same type, tick **one-by-one** too.
+2. Fill the sockets and press **Enter**.
+3. After `swap chips`, take the chips out, put new ones in and press **Enter** again.
 
 The [flash log](Production-Mode#flash-log) records every chip's unique ID, so you can trace each part later.
 

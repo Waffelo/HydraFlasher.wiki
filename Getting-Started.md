@@ -20,11 +20,11 @@ One card per socket (CS0 to CS3), plus **ALL** for broadcast. Click a card, or p
 | `… · probe to identify` (yellow) | A chip HydraFlasher hasn't identified yet. It's probed automatically, see [Chip Detection](Chip-Detection). |
 | `N defs match` (yellow) | Several flashprog chip definitions fit this chip. You're asked which one when you start a job. |
 | `unsupported chip` (red) | flashprog has no definition for this chip, so it can't be used |
-| `working…` (pulsing) | A job is using this socket right now |
-| `queued #n` | A job for this socket is waiting in the [queue](Job-Queue) |
+| `working…` (orange, pulsing) | A job is using this socket right now |
+| `◷ queued #n` (grey) | A job for this socket is waiting in the [queue](Job-Queue); #n is its place in line |
 | `✓ verified` / `✕ failed` | Result of the last write or verify |
 
-The **ALL** card shows how many identical chips are inserted, or `chip types differ` if a broadcast isn't possible.
+The **ALL** card shows how many identical chips are inserted, or `chip types differ` if a broadcast isn't possible. With [one-by-one](Operations#one-by-one) on, it's titled `one-by-one` and shows `N chips · in turn`.
 
 While a job runs or waits, a red line under the cards reads **"DO NOT remove or add chips while tasks run."**
 
@@ -41,7 +41,7 @@ While a job runs or waits, a red line under the cards reads **"DO NOT remove or 
 | **verify on Pico** | Verify with a CRC32 on the Pico instead of reading the chip back over USB (much faster) |
 | **used blocks only** | Only erase and write the parts of the chip the image uses (see [Operations](Operations#write)) |
 | **production mode** | See [Production Mode](Production-Mode) |
-| **auto-start when all sockets refilled** | Production mode: start the next batch automatically |
+| **one-by-one** | Only shown while ALL is selected: write sends the image to each socket in turn instead of to all at once, so the chips may differ (see [Operations](Operations#one-by-one)) |
 | **recent files ▸** | Write or verify a recently used image again |
 | **flash log ▸** | Opens the CSV log of every write and verify |
 
@@ -49,7 +49,7 @@ While a job runs or waits, a red line under the cards reads **"DO NOT remove or 
 
 **probe · read · verify · erase · write** act on the selected target. **■ stop** (or Esc) stops the running job. Each operation is explained in [Operations](Operations).
 
-A greyed-out button can't be used right now; click it to see why. This happens to **probe** while jobs run or wait (see [Job Queue](Job-Queue#rules-while-tasks-run)), and to **write** while ALL is selected but the chips can't be written all at once (see [Operations](Operations#all-sockets-broadcast)).
+A greyed-out button can't be used right now; click it to see why. This happens to **probe** while jobs run or wait (see [Job Queue](Job-Queue#rules-while-tasks-run)), and to **write** while ALL is selected but the chips can't be written all at once and one-by-one is off (see [Operations](Operations#all-sockets-broadcast)).
 
 ### Status line and log
 

@@ -6,7 +6,7 @@ All sockets share one SPI bus, so only one chip can be talked to at a time. Inst
 
 1. Start a job, for example **write** on CS0.
 2. While it runs, select another socket (click it, or Alt+2) and press **write**, **verify**, **read** or **erase**. Confirm as usual.
-3. The job is queued: its card shows `queued #1`, and the status line shows `1 queued`.
+3. The job is queued: its card shows a grey `◷ queued #1` (the running socket stays orange), and the status line shows `1 queued`.
 4. When CS0 is done, the next job starts by itself.
 
 Each queued job keeps the settings it had when you started it (image, speed, chip definition, verify options). Changing settings afterwards doesn't affect jobs that are already waiting.
@@ -27,7 +27,7 @@ After each job HydraFlasher scans the sockets once before starting the next one.
 
 ## Chip definitions
 
-If a chip matches several flashprog definitions, you're asked which one to use **when you start or queue the job**, never later. A queued job therefore never stops halfway through the queue to wait for you. Your choice is remembered (see [Chip Detection](Chip-Detection#chip-definitions)).
+If a chip matches several flashprog definitions, you're asked which one to use **when you start or queue the job**, never later. A queued job therefore never stops halfway through the queue to wait for you. You're asked once per chip type, and each queued job gets the definition that fits its own chip, so a queue may mix chip types (see [Chip Detection](Chip-Detection#chip-definitions)).
 
 ## Stopping
 

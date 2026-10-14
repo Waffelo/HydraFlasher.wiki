@@ -39,6 +39,8 @@ Each job gets the definition that fits **its own** chip, decided when you start 
 3. otherwise auto-detect, if only one definition matches;
 4. otherwise you're asked.
 
+Jobs that go through several sockets (probe, read and verify with **ALL** selected, and one-by-one production batches) pick the definition **per socket** the same way. With flashprog, a definition that doesn't fit a chip means "no chip found", so one wrong `-c` would make a socket look empty. A probe of a chip whose type isn't known yet always uses auto-detect.
+
 So a [one-by-one](Operations#one-by-one) write or a queue over different chip types never sends one chip's definition to another. If a chip's definitions weren't known yet when you queued its job, the job uses your choice if it fits.
 
 ## Chip override

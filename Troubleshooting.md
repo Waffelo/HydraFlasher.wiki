@@ -22,6 +22,9 @@ The Pico's answer wasn't what HydraFlasher expected. Almost always, another prog
 **"Multiple flash chip definitions match"**
 Several flashprog definitions fit the chip. Pick the one printed on the chip in the dialog. See [Chip Detection](Chip-Detection#chip-definitions).
 
+**Probing ALL shows a socket as empty, but probing it alone finds the chip**
+Older versions probed every socket with the same chip definition, which a chip of another type doesn't match. Current versions pick the definition per socket. If flashprog still finds nothing where the scan sees a chip, the socket keeps its card and the log says `CSn: flashprog found no chip, but the scan reads JEDEC …`. Reseat the chip, or probe it on its own.
+
 **Card shows `unsupported chip`**
 flashprog has no definition for this chip. Reseat the chip first: a badly seated chip can return a wrong ID. See [Chip Detection](Chip-Detection#unsupported-chips).
 

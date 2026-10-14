@@ -59,6 +59,20 @@ A greyed-out button can't be used right now; click it to see why. This happens t
 
 The status line shows the running job, its step, elapsed time, the number of queued jobs and a progress bar. The log below lists every job with its steps, the exact flashprog command and the result. Ctrl+L clears the log.
 
+How to read it:
+
+```
+● Probe all sockets                                  ← a job (orange)
+  ╰  CS0  ● W25Q256FV                 32.0 MiB       ← its steps and details
+     CS3  ● MX25L25635F/MX25L25645G   32.0 MiB
+● ✓ Probe complete — 4/4 sockets populated.          ← its result: ✓ green, ✕ red
+
+● ✕ Can't use ALL: the chips aren't all the same type  ← a message outside a job
+  ╰  CS0  ● W25Q256FV                 32.0 MiB          (● ⚠ warning, ● ✕ error)
+```
+
+Socket lists and results are in columns: socket, status, time, then details such as a CRC or a file name.
+
 You can copy from the log like from a terminal:
 
 - drag to select, then press **Ctrl+C** (Ctrl+Shift+C and Ctrl+Insert work too);

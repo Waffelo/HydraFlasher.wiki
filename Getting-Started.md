@@ -10,7 +10,7 @@
 
 ### Header
 
-The logo and title on the left; on the right, the programmer's port (`● /dev/ttyACM0` in green when connected, `○ no programmer` in red) and, next to it, the **light/dark switch**. It shows a sun in dark mode and a moon in light mode; click it to switch. Dark is the default, and your choice is remembered.
+The logo and title on the left; on the right, the programmer's port (`● /dev/ttyACM0` in green when connected, `○ no programmer` in red) and, next to it, the **light/dark switch**. In dark mode it shows a sun with **light mode** next to it, in light mode a moon with **dark mode**: always the mode a click switches to; click it to switch. Dark is the default, and your choice is remembered.
 
 ### Sockets
 

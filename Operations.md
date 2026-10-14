@@ -58,6 +58,8 @@ There's a catch, and HydraFlasher handles it for you. During a broadcast every c
 
 All inserted chips must be the **same type**. Otherwise the ALL card shows `chip types differ` and broadcast write and erase are refused. Unsupported chips can't be used in a broadcast either.
 
+While ALL is selected and a broadcast write isn't possible (chip types differ, an unsupported chip, or no chips at all), the **write** button is greyed out. A click on it explains why, with a list of the chips, before asking for a file.
+
 ## Stop
 
 **■ stop** or Esc asks for confirmation, then stops the running job. Interrupting an erase or write leaves the chip partially programmed: write it again before using it. With jobs in the queue you can also clear the queue (see [Job Queue](Job-Queue#stopping)).

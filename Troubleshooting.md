@@ -32,7 +32,10 @@ HydraFlasher doesn't know the chip in that socket yet. Insert one, wait a second
 The image isn't the same size as the chip. Truncating or padding writes a copy, never your original. If you're not sure the image belongs to this chip, cancel.
 
 **"The chips in the sockets are not the same type!" / ALL card says `chip types differ`**
-A broadcast (ALL) write or erase needs identical chips. Use single sockets (and the [queue](Job-Queue)) for mixed chips.
+A broadcast (ALL) write or erase needs identical chips, so the write button is greyed out while ALL is selected. Use single sockets (and the [queue](Job-Queue)) for mixed chips, or swap the odd chip out.
+
+**The write button is greyed out**
+ALL is selected and the chips can't be written all at once: their types differ, one is unsupported, or no chips are inserted. Click the button to see which. Select a single socket instead, or fix the chips.
 
 **A queued job failed with "No chip on CS*n* – nothing written."** or **"Image is … but CS*n* is … – nothing written."**
 When the job's turn came, the socket was empty or held a chip of a different size. Insert the right chip and start the job again.

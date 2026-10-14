@@ -49,6 +49,8 @@ While a job runs or waits, a red line under the cards reads **"DO NOT remove or 
 
 **probe · read · verify · erase · write** act on the selected target. **■ stop** (or Esc) stops the running job. Each operation is explained in [Operations](Operations).
 
+A greyed-out button can't be used right now; click it to see why. This happens to **probe** while jobs run or wait (see [Job Queue](Job-Queue#rules-while-tasks-run)), and to **write** while ALL is selected but the chips can't be written all at once (see [Operations](Operations#all-sockets-broadcast)).
+
 ### Status line and log
 
 The status line shows the running job, its step, elapsed time, the number of queued jobs and a progress bar. The log below lists every job with its steps, the exact flashprog command and the result. Ctrl+L clears the log.

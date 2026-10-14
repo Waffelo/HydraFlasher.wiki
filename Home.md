@@ -17,6 +17,7 @@ HydraFlasher is a desktop app for reading, erasing, writing and verifying SPI fl
 - **Partial writes.** Only the 64 KiB blocks your image actually uses (plus any that aren't blank) are erased and written.
 - **Production mode.** Flash batch after batch with one key press.
 - **Traceability.** Every write and verify is logged to a CSV file with the chip's unique ID and the image CRC.
+- **Light and dark mode.** Switch with the sun/moon in the top right corner; dark is the default.
 - **Safeguards.** Some examples:
   - unsupported chips are refused;
   - a chip override that doesn't fit the inserted chip is reset;

@@ -33,6 +33,7 @@ The settings file remembers:
 
 - the port, the speed and the selected socket;
 - the toggles: force, progress, skip verify, verify on Pico, used blocks only and one-by-one;
+- the light or dark theme;
 - the flashprog path, the last folder and the recent files;
 - the chip names learned from probes.
 

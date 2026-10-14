@@ -8,6 +8,10 @@
 
 ## The window, top to bottom
 
+### Header
+
+The logo and title on the left; on the right, the programmer's port (`● /dev/ttyACM0` in green when connected, `○ no programmer` in red) and, next to it, the **light/dark switch**. It shows a sun in dark mode and a moon in light mode; click it to switch. Dark is the default, and your choice is remembered.
+
 ### Sockets
 
 One card per socket (CS0 to CS3), plus **ALL** for broadcast. Click a card, or press Alt+1 to Alt+4 or Alt+A, to choose the target for the buttons below. The light and the text show the socket's state:

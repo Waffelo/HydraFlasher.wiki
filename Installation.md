@@ -42,6 +42,8 @@ cd firmware
 
 ### Pinout
 
+![Pico pinout: SPI, chip selects, LEDs, 3V3 and GND](pinout.png)
+
 | Signal | Pico GPIO |
 | --- | --- |
 | SCK | GP2 |

@@ -58,7 +58,7 @@ There's a catch, and HydraFlasher handles it for you. During a broadcast every c
 
 All inserted chips must be the **same type**. Otherwise the ALL card shows `chip types differ` and broadcast write and erase are refused. Unsupported chips can't be used in a broadcast either.
 
-While ALL is selected and a broadcast write isn't possible (chip types differ, an unsupported chip, or no chips at all), the **write** button is greyed out. A click on it explains why, with a list of the chips, before asking for a file. For chips that differ, use [one-by-one](#one-by-one).
+While ALL is selected and a broadcast write isn't possible (chip types differ, an unsupported chip, or no chips at all), the **write** and **erase** buttons are greyed out. A click explains why, with a list of the chips, before asking for anything. For chips that differ, use [one-by-one](#one-by-one).
 
 ## One-by-one
 
@@ -69,7 +69,7 @@ While **ALL** is selected, a **one-by-one** option appears in the settings. With
 - If a chip matches several flashprog definitions, you're asked once per chip type, while the jobs are queued (see [Chip Detection](Chip-Detection#chip-definitions)).
 - The ALL card says `N chips · in turn`, and the footer `target ALL (one-by-one)`.
 
-It's slower than a broadcast, which writes identical chips in parallel, but it works for any mix of chips. The setting is remembered. It only affects **write**: erase on ALL is always a broadcast, and read and verify on ALL already go socket by socket.
+It's slower than a broadcast, which writes identical chips in parallel, but it works for any mix of chips. The setting is remembered. It affects **write** and **erase**: with one-by-one on, erase on ALL also queues one erase per socket instead of a broadcast. Read and verify on ALL already go socket by socket.
 
 ## Stop
 

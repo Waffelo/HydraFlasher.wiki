@@ -58,4 +58,6 @@ The chip is partially programmed. Write it again.
 
 ## Still stuck?
 
-The log shows every flashprog command HydraFlasher ran (lines starting with `$`). Running that command yourself in a terminal often gives more detail. Close HydraFlasher first, so the two don't share the port.
+The log shows every flashprog command HydraFlasher ran (lines starting with `$`). Select the command and press Ctrl+C to copy it, then run it yourself in a terminal; that often gives more detail. Close HydraFlasher first, so the two don't share the port.
+
+To ask someone for help, right-click the log → **Copy all** and paste the whole log into your message.

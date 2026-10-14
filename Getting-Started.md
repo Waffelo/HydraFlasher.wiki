@@ -52,3 +52,11 @@ While a job runs or waits, a red line under the cards reads **"DO NOT remove or 
 ### Status line and log
 
 The status line shows the running job, its step, elapsed time, the number of queued jobs and a progress bar. The log below lists every job with its steps, the exact flashprog command and the result. Ctrl+L clears the log.
+
+You can copy from the log like from a terminal:
+
+- drag to select, then press **Ctrl+C** (Ctrl+Shift+C and Ctrl+Insert work too);
+- **Ctrl+A** selects the whole log;
+- right-click for **Copy**, **Copy all** and **Select all**.
+
+The log itself can't be edited. While you're scrolled up, for example to select something, new output doesn't scroll the log away from you. Scroll back to the bottom to follow the output again.

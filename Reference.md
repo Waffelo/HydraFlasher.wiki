@@ -14,6 +14,9 @@
 | Alt+1 to Alt+4 | Select socket CS0 to CS3 |
 | Alt+A | Select ALL (broadcast) |
 | Ctrl+L | Clear the log |
+| Ctrl+C (also Ctrl+Shift+C, Ctrl+Insert) | In the log: copy the selected text |
+| Ctrl+A | In the log: select everything |
+| Right-click | In the log: Copy, Copy all, Select all |
 | Ctrl+Q | Quit |
 
 Shortcuts are ignored while you're typing in a text field (for example the port box), so Ctrl+V still pastes there. Click anywhere outside the field to use them again.

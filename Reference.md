@@ -11,8 +11,8 @@
 | Ctrl+W | Write |
 | Enter | Run batch (production mode) |
 | Esc | Stop |
-| Alt+1 to Alt+4 | Select socket CS0 to CS3 |
-| Alt+A | Select ALL (broadcast) |
+| Alt+1 to Alt+4 | Select socket CS0 to CS3 (up to Alt+6 with [more sockets](#socket-count)) |
+| Alt+A | Select ALL (broadcast); not with a single socket |
 | Ctrl+L | Clear the log |
 | Ctrl+C (also Ctrl+Shift+C, Ctrl+Insert) | In the log: copy the selected text |
 | Ctrl+A | In the log: select everything |
@@ -34,6 +34,7 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 The settings file remembers:
 
 - the port, the speed and the selected socket;
+- the number of sockets (`sockets`, see [Socket count](#socket-count));
 - the toggles: force, progress, skip verify, verify on Pico, used blocks only and one-by-one;
 - the light or dark theme;
 - the flashprog path, the last folder and the recent files;
@@ -41,6 +42,20 @@ The settings file remembers:
 - how long your jobs usually take, for the [time left](Getting-Started#status-line-and-log) estimate (`job_times`).
 
 The chip override and production mode are **not** remembered; they start as Auto-detect and off.
+
+## Socket count
+
+The app shows **4 sockets** by default. If your board has a different number, set `sockets` in the settings file (see [Files](#files)) to a number from 1 to 6:
+
+```json
+"sockets": 6,
+```
+
+Close HydraFlasher before editing the file: it rewrites the settings when it quits, and it only reads the socket count when it starts.
+
+- **1 to 6 sockets** use CS0 to CS5 (GP5 to GP10, see [Pinout](#pinout)). Cards, shortcuts (Alt+1 to Alt+*n*) and the live scan follow the count.
+- **With a single socket** there's no ALL card and no Alt+A, since a broadcast would only reach that one chip.
+- **Any other value** (0, 7, text) logs `Config "sockets": … is not a number from 1 to 6 – using 4.` and the app uses 4.
 
 ## Status LEDs on the Pico
 
@@ -58,7 +73,7 @@ The chip override and production mode are **not** remembered; they start as Auto
 | SCK | GP2 |
 | MOSI | GP3 |
 | MISO | GP4 (pull-up) |
-| CS0 to CS5 | GP5 to GP10 (the app uses CS0 to CS3) |
+| CS0 to CS5 | GP5 to GP10 (the app uses CS0 to CS3 unless you [change the socket count](#socket-count)) |
 | CS6 | Not a pin: broadcast, selects all CS lines at once |
 | LEDs | GP11 / GP12 / GP13 |
 

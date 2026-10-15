@@ -64,6 +64,7 @@ The chip is partially programmed. Write it again.
 | `Chip override … doesn't fit (…) – reset to Auto-detect` | A chip was inserted that the override doesn't fit, so the override was cleared |
 | `Identify unknown chip on CS*n*` | An automatic probe that learns a new chip type |
 | `Wait for the running/queued jobs first.` | Production mode can't be turned on while jobs run or wait |
+| `Config "sockets": … is not a number from 1 to 6 – using 4.` | The `sockets` value in the settings file is invalid; see [Socket count](Reference#socket-count) |
 | `Drop a single image file.` | A folder or several files were dropped; drop one image |
 | `Drop the image on a socket card to write it, or on the log to verify the target.` | The file was dropped somewhere else in the window |
 | `Production mode: the batch image is fixed, the drop is ignored.` | Drops don't change the production image; untick production mode first |

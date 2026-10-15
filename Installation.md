@@ -54,6 +54,6 @@ cd firmware
 | CS0 to CS5 | GP5 to GP10 |
 | LED busy / pass / fail | GP11 / GP12 / GP13 |
 
-All sockets share SCK, MOSI and MISO; each socket has its own CS line. The app uses sockets CS0 to CS3. CS6 is a broadcast that selects every socket at once (see [Operations](Operations#all-sockets-broadcast)).
+All sockets share SCK, MOSI and MISO; each socket has its own CS line. The app uses sockets CS0 to CS3 by default; boards with 1 to 6 sockets are supported (see [Socket count](Reference#socket-count)). CS6 is a broadcast that selects every socket at once (see [Operations](Operations#all-sockets-broadcast)).
 
 The firmware uses its own USB vendor ID (`0xCAFE`), so HydraFlasher finds and selects the right serial port automatically.

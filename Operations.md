@@ -1,6 +1,6 @@
 # Operations
 
-Every button acts on the **target** selected in the socket row: one socket (CS0 to CS3), or **ALL**. The exact flashprog command of each step is printed in the log.
+Every button acts on the **target** selected in the socket row: one socket (CS0 to CS3, or as many as [configured](Reference#socket-count)), or **ALL**. The exact flashprog command of each step is printed in the log.
 
 ## Probe
 
@@ -49,7 +49,7 @@ Before writing you confirm the image and the target. If the image size doesn't m
 
 Instead of using the file dialog, drag an image file from your file manager onto the window:
 
-- **onto a socket card** (CS0 to CS3, or ALL): selects that socket and writes the image to it. It's exactly like pressing **write** and picking the file: the size check, the pad/truncate offer and the "Flash it" confirmation all still come first, and while another job runs it's [queued](Job-Queue).
+- **onto a socket card** (a socket, or ALL): selects that socket and writes the image to it. It's exactly like pressing **write** and picking the file: the size check, the pad/truncate offer and the "Flash it" confirmation all still come first, and while another job runs it's [queued](Job-Queue).
 - **onto the log**: verifies the selected target against the image, like **verify**.
 
 The card or log turns green while a file is over it. Dropping anywhere else, or dropping a folder or several files at once, only logs a hint. In [production mode](Production-Mode) drops are ignored, because the batch image is fixed.

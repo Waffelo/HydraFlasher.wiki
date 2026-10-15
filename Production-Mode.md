@@ -4,7 +4,7 @@ For flashing the same image onto many chips: pick the image once, then every bat
 
 ## Starting
 
-1. Select the target: **ALL** to flash all four sockets per batch, or a single socket. With ALL, a batch is a broadcast, or [one-by-one](Operations#one-by-one) if that option is on.
+1. Select the target: **ALL** to flash all sockets per batch, or a single socket. With ALL, a batch is a broadcast, or [one-by-one](Operations#one-by-one) if that option is on.
 2. Tick **production mode** and pick the production image.
 3. Confirm. From now on, batches run **without asking again**.
 

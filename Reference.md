@@ -31,6 +31,7 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 | --- | --- | --- |
 | Settings | `~/.config/hydra_flasher.json` | `~/.hydra_flasher.json` |
 | Flash log | `~/.local/share/hydra-flasher/flash_log.csv` | `%APPDATA%\HydraFlasher\flash_log.csv` |
+| Windows install (installer) | — | `C:\Program Files\HydraFlasher\` (or your user's programs folder) |
 | Downloaded firmware | `~/.local/share/hydra-flasher/firmware/` | `%APPDATA%\HydraFlasher\firmware\` |
 | Instance lock | `~/.local/share/hydra-flasher/hydra_flasher.lock` | `%APPDATA%\HydraFlasher\hydra_flasher.lock` |
 

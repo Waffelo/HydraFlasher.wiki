@@ -4,6 +4,22 @@ You need three things: the **app** (Python), **flashprog or flashrom**, and a **
 
 ## The app
 
+### Download (Windows, Linux)
+
+The easiest way: download the newest **App** release from [Releases](https://github.com/Waffelo/HydraFlasher/releases/latest). Python isn't needed.
+
+| System | File | How |
+| --- | --- | --- |
+| Windows | `HydraFlasher-Setup-<version>.exe` | Installer: Start-menu entry, optional desktop icon, uninstall via Windows settings. Installing a newer version updates the old one. |
+| Windows | `HydraFlasher-<version>-portable.exe` | Runs without installing, from anywhere (a USB stick too). It unpacks itself at every start, which takes a few seconds. |
+| Linux | `HydraFlasher-<version>-x86_64.AppImage` | `chmod +x HydraFlasher-*.AppImage`, then run it. Needs a distribution from 2022 or newer; some need the `libfuse2` package. |
+
+Windows may show "Windows protected your PC" (the app isn't signed with a paid certificate): **More info → Run anyway**. Some antivirus programs are wary of the portable `.exe`; the installer is less likely to be flagged.
+
+You still need `flashprog` or `flashrom` (see below), and on Linux [serial port access](#serial-port-access-linux).
+
+### From source
+
 Requirements: Python 3.8 or newer with Tk, and `flashprog` or `flashrom`.
 
 ```sh

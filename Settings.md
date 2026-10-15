@@ -48,7 +48,7 @@ The chips in the sockets aren't touched. Updating isn't possible while jobs run 
 | **chip IDs** · forget | Forgets the chip types learned from probes (see [Chip Detection](Chip-Detection)). Inserted chips are identified again with a probe. |
 | **time estimates** · reset | Forgets how long your jobs took, so the [time left](Getting-Started#status-line-and-log) estimate starts over. |
 | **recent files** · clear | Empties the **recent files ▸** list. |
-| **version** | The app's version, for example `HydraFlasher 1.0.0`. When it runs from a git checkout, also the commit (`git 15d0a93`), with `modified` if files were changed locally. Mention it when you report a problem. The Pico's firmware has its own version, shown under [firmware](#firmware). |
+| **version** | The app's version, for example `HydraFlasher 1.0.0` (newer versions: [Releases](https://github.com/Waffelo/HydraFlasher/releases)). When it runs from a git checkout, also the commit (`git 15d0a93`), with `modified` if files were changed locally. Mention it when you report a problem. The Pico's firmware has its own version, shown under [firmware](#firmware). |
 | **files** | Where the settings file and the data folder (flash log, downloaded firmware) are, see [Files](Reference#files). |
 
 At the very bottom, **Vibed by Waffelo** and the repository link open the [HydraFlasher repository](https://github.com/Waffelo/HydraFlasher) in your browser.

@@ -14,6 +14,8 @@
 | Alt+1 to Alt+4 | Select socket CS0 to CS3 (Alt+1 to Alt+9, and Alt+0 for the 10th socket, with [more sockets](#socket-count)) |
 | Alt+A | Select ALL (broadcast); not with a single socket |
 | Ctrl+L | Clear the log |
+| Ctrl+, | Open or close the [settings page](Settings) |
+| Esc | On the settings page, while no job runs: back to the main view |
 | Ctrl+C (also Ctrl+Shift+C, Ctrl+Insert) | In the log: copy the selected text |
 | Ctrl+A | In the log: select everything |
 | Right-click | In the log: Copy, Copy all, Select all |
@@ -29,6 +31,7 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 | --- | --- | --- |
 | Settings | `~/.config/hydra_flasher.json` | `~/.hydra_flasher.json` |
 | Flash log | `~/.local/share/hydra-flasher/flash_log.csv` | `%APPDATA%\HydraFlasher\flash_log.csv` |
+| Downloaded firmware | `~/.local/share/hydra-flasher/firmware/` | `%APPDATA%\HydraFlasher\firmware\` |
 | Instance lock | `~/.local/share/hydra-flasher/hydra_flasher.lock` | `%APPDATA%\HydraFlasher\hydra_flasher.lock` |
 
 The settings file remembers:
@@ -36,7 +39,7 @@ The settings file remembers:
 - the port, the speed and the selected socket;
 - the number of sockets (`sockets`, see [Socket count](#socket-count));
 - the toggles: force, progress, skip verify, verify on Pico, used blocks only and one-by-one;
-- the light or dark theme;
+- the light or dark theme and whether desktop notifications are on;
 - the flashprog path, the last folder and the recent files;
 - the chip names learned from probes;
 - how long your jobs usually take, for the [time left](Getting-Started#status-line-and-log) estimate (`job_times`).
@@ -45,13 +48,9 @@ The chip override and production mode are **not** remembered; they start as Auto
 
 ## Socket count
 
-The app shows **4 sockets** by default. If your board has a different number, set `sockets` in the settings file (see [Files](#files)) to a number from 1 to 10:
+The app shows **4 sockets** by default. If your board has a different number, change **sockets** on the [settings page](Settings) to a number from 1 to 10. It applies at once, but not while jobs run or wait.
 
-```json
-"sockets": 8,
-```
-
-Close HydraFlasher before editing the file: it rewrites the settings when it quits, and it only reads the socket count when it starts.
+It's saved as `sockets` in the settings file (see [Files](#files)). If you edit the file by hand, close HydraFlasher first: it rewrites the file when it quits.
 
 - **1 to 10 sockets** use CS0 to CS9 (GP5 to GP14, see [Pinout](#pinout)). Cards, shortcuts (Alt+1 to Alt+*n*, Alt+0 for the 10th) and the live scan follow the count.
 - **Older firmware** has only six chip selects (see [Updating from older firmware](Installation#updating-from-older-firmware)). With more than 6 sockets configured, the log warns once after connecting, the extra cards show `no CS line in firmware`, and jobs on them are refused.
@@ -83,5 +82,5 @@ Close HydraFlasher before editing the file: it rewrites the settings when it qui
 ## Under the hood
 
 - Probe, read, erase, write and flashprog verify run the `flashprog` command; the socket is selected with the serprog option `cs=<n>`.
-- The live scan, verify on Pico, the blank check and the LEDs talk to the Pico directly over the same serial port, using custom serprog commands (`0x20` LED, `0x21` reboot to bootloader, `0x22` CRC32, `0x23` number of chip selects). HydraFlasher makes sure only one of the two uses the port at any moment.
+- The live scan, verify on Pico, the blank check and the LEDs talk to the Pico directly over the same serial port, using custom serprog commands (`0x20` LED, `0x21` reboot to bootloader, `0x22` CRC32, `0x23` number of chip selects). The firmware version comes from serprog's standard program-name query (`HydraFlasher 1.1`). HydraFlasher makes sure only one of the two uses the port at any moment.
 - If the firmware doesn't support the CRC32 command, or the port needs sudo, verify on Pico and used blocks only quietly fall back to plain flashprog.

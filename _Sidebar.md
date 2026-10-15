@@ -7,5 +7,6 @@
 - [Chip Detection](Chip-Detection)
 - [Production Mode](Production-Mode)
 - [Use Cases](Use-Cases)
+- [Settings](Settings)
 - [Troubleshooting](Troubleshooting)
 - [Reference](Reference)

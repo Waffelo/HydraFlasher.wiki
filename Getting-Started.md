@@ -10,7 +10,7 @@
 
 ### Header
 
-The logo and title on the left; on the right, the programmer's port (`● /dev/ttyACM0` in green when connected, `○ no programmer` in red) and, next to it, the **light/dark switch**. In dark mode it shows a sun with **light mode** next to it, in light mode a moon with **dark mode**: always the mode a click switches to; click it to switch. Dark is the default, and your choice is remembered.
+The logo and title on the left; on the right, the programmer's port (`● /dev/ttyACM0` in green when connected, `○ no programmer` in red) and, next to it, the **light/dark switch** and **⚙ settings**, which opens the [settings page](Settings). In dark mode it shows a sun with **light mode** next to it, in light mode a moon with **dark mode**: always the mode a click switches to; click it to switch. Dark is the default, and your choice is remembered.
 
 ### Sockets
 
@@ -35,7 +35,9 @@ While a job runs or waits, a red line under the cards reads **"DO NOT remove or 
 
 You can also drag an image file from your file manager onto a card to write it to that socket (see [Drag and drop](Operations#drag-and-drop)).
 
-### Settings
+### Flashing options
+
+The options for the operations. Everything else (socket count, flashprog binary, firmware, notifications) is on the [settings page](Settings).
 
 | Setting | What it does |
 | --- | --- |

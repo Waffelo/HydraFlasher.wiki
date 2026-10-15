@@ -53,3 +53,11 @@ The [flash log](Production-Mode#flash-log) records every chip's unique ID, so yo
 ## Recover a chip after a failed or interrupted write
 
 A stopped or failed write leaves the chip partially programmed. Just **write** it again; erase isn't needed first. If it fails again, lower the **speed** (for example to 8M), reseat the chip and retry. See [Troubleshooting](Troubleshooting).
+
+## Update the Pico's firmware
+
+1. Open **⚙ settings** (Ctrl+,). **latest release** says whether an update is available.
+2. Click **latest (x.y)** and confirm. The Pico restarts by itself, takes the new firmware and comes back; the log shows each step.
+3. Check **on the Pico**: it now shows the new version.
+
+For a firmware file you built yourself, use **from file…** or drop the `.uf2` on the window. See [Settings](Settings#updating-the-firmware).

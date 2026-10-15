@@ -42,6 +42,8 @@ cd firmware
 
 `./build.sh flash` reboots a Pico that already runs HydraFlasher firmware into its bootloader by itself. For a new Pico, hold the **BOOTSEL** button while plugging it in, so it shows up as the `RPI-RP2` drive. Every push to GitHub that touches `firmware/` also builds the `.uf2` in GitHub Actions.
 
+**Without building:** once the Pico runs HydraFlasher firmware, the app updates it for you: [settings](Settings#updating-the-firmware) → **latest** installs the newest release from GitHub. For a new Pico, hold **BOOTSEL** while plugging it in, then use **from file…** with a downloaded `.uf2`, or copy the `.uf2` onto the `RPI-RP2` drive yourself.
+
 ### Pinout
 
 ![Pico pinout: SPI, chip selects, LEDs, 3V3 and GND](pinout.png)

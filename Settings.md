@@ -1,0 +1,48 @@
+# Settings
+
+Click **⚙ settings** in the top right corner, next to the light/dark switch, or press **Ctrl+,**. The settings page takes the place of the sockets, flashing options and buttons; the status line and the log stay below it, so you can follow what a change does. **← back**, the gear again or **Esc** (while no job runs) returns to the main view.
+
+Every change applies right away; there's no save button. The flashing options (force, progress, skip verify, verify on Pico, used blocks only) stay in the main view, see [Getting Started](Getting-Started#flashing-options).
+
+## Hardware
+
+| Setting | What it does |
+| --- | --- |
+| **sockets** | How many sockets your board has, 1 to 10. The socket cards, targets, Alt shortcuts and the live scan change at once. Not possible while jobs run or wait, or in [production mode](Production-Mode). See [Socket count](Reference#socket-count). |
+| **flashprog** | The flashprog or flashrom program HydraFlasher runs, with its version. **change…** picks another one, **auto-detect** looks for flashprog, then flashrom, on your `PATH` and in the usual folders. A program that doesn't answer like flashprog or flashrom is only used after you confirm. |
+
+## Firmware
+
+| Row | Shows |
+| --- | --- |
+| **on the Pico** | The firmware the connected Pico runs, for example `HydraFlasher 1.1 · 10 CS lines`. Firmware from before version 1.1 shows as `older firmware … · update recommended`. Under sudo (no direct access to the port) it can't be read. |
+| **latest release** | The newest firmware published on GitHub, with its date, and `update available` when it's newer than the Pico's. **check again** asks GitHub once more. |
+
+### Updating the firmware
+
+Install new firmware in one of three ways:
+
+- **latest (x.y)**: downloads the newest release from GitHub and installs it;
+- **from file…**: installs a `.uf2` file you pick;
+- **drop a `.uf2`** anywhere on the window. A `.uf2` is never written to a flash chip, even when dropped on a socket card.
+
+HydraFlasher first checks the file: it must be a UF2 image for the Pico's RP2040, and it should contain HydraFlasher firmware, whose version it reads from the file. You then confirm, and the update runs as a job in the log:
+
+1. **Download** (latest release only), into the `firmware` folder next to the flash log.
+2. **Restart the Pico into its bootloader.** HydraFlasher sends the restart command, so you don't need to press anything. Firmware too old for that command, or a port that can't be opened, logs `Hold the BOOTSEL button on the Pico while you plug it in again…`; do that within two minutes.
+3. **Copy the firmware** to the Pico's `RPI-RP2` drive. On Linux the drive is mounted for you if your desktop doesn't do it.
+4. **Wait for the Pico** to come back as a HydraFlasher serial port.
+5. **Check the new firmware**: the version the Pico reports must match the file's.
+
+The chips in the sockets aren't touched. Updating isn't possible while jobs run or wait, or in production mode. After updating from firmware older than 1.1, move the LEDs, see [Updating from older firmware](Installation#updating-from-older-firmware).
+
+## App
+
+| Setting | What it does |
+| --- | --- |
+| **notifications** | Desktop notifications when a job ends. Needs the optional `plyer` package. |
+| **drag and drop** | Shows whether [drag and drop](Operations#drag-and-drop) is available (it needs the optional `tkinterdnd2` package). |
+| **chip IDs** · forget | Forgets the chip types learned from probes (see [Chip Detection](Chip-Detection)). Inserted chips are identified again with a probe. |
+| **time estimates** · reset | Forgets how long your jobs took, so the [time left](Getting-Started#status-line-and-log) estimate starts over. |
+| **recent files** · clear | Empties the **recent files ▸** list. |
+| **files** | Where the settings file and the data folder (flash log, downloaded firmware) are, see [Files](Reference#files). |

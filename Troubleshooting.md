@@ -61,6 +61,29 @@ When the job's turn came, the socket was empty or held a chip of a different siz
 **A write was stopped or failed halfway**
 The chip is partially programmed. Write it again.
 
+## Firmware updates
+
+**"… can't be installed: not a UF2 file"** or **"… made for another chip"**
+The file isn't firmware for the Pico (RP2040). Use the `.uf2` from a [release](Settings#firmware) or from `firmware/build/`.
+
+**"… doesn't look like HydraFlasher firmware"**
+The `.uf2` is for the Pico, but not HydraFlasher firmware. Only install it if you know what it is: HydraFlasher may not be able to use the Pico afterwards. To go back, install HydraFlasher firmware the same way (the Pico shows up as `RPI-RP2` when you hold BOOTSEL while plugging it in).
+
+**`Hold the BOOTSEL button on the Pico while you plug it in again…`**
+HydraFlasher couldn't restart the Pico itself (firmware too old, or no direct access to the port). Unplug the Pico, hold its BOOTSEL button, plug it in, then release the button.
+
+**"the Pico's bootloader drive (RPI-RP2) didn't show up"**
+The Pico didn't appear as the `RPI-RP2` drive in time. Try again with BOOTSEL as above. On Linux, check that `udisksctl` works (it mounts the drive).
+
+**"The Pico didn't come back as a HydraFlasher serial port"**
+The copy finished but no HydraFlasher serial port appeared. Unplug the Pico and plug it in again. If it shows up as `RPI-RP2` again, the file wasn't accepted; try another download.
+
+**"The Pico reports …, not …"**
+The Pico runs a different version than the file: the copy didn't take. Update again.
+
+**`couldn't check: …` next to latest release**
+GitHub couldn't be reached (offline, proxy, rate limit). **check again** later; **from file…** works without the internet.
+
 ## Messages that are not errors
 
 | Message | Meaning |
@@ -71,6 +94,8 @@ The chip is partially programmed. Write it again.
 | `Identify unknown chip on CS*n*` | An automatic probe that learns a new chip type |
 | `Wait for the running/queued jobs first.` | Production mode can't be turned on while jobs run or wait |
 | `Config "sockets": … is not a number from 1 to 10 – using 4.` | The `sockets` value in the settings file is invalid; see [Socket count](Reference#socket-count) |
+| `The firmware can only be updated while no job runs or waits.` | Wait for the queue, then update |
+| `The socket count can't change while jobs run or wait, or in production mode.` | Change it once the queue is empty |
 | `Drop a single image file.` | A folder or several files were dropped; drop one image |
 | `Drop the image on a socket card to write it, or on the log to verify the target.` | The file was dropped somewhere else in the window |
 | `Production mode: the batch image is fixed, the drop is ignored.` | Drops don't change the production image; untick production mode first |

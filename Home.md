@@ -19,6 +19,7 @@ HydraFlasher is a desktop app for reading, erasing, writing and verifying SPI fl
 - **Partial writes.** Only the 64 KiB blocks your image actually uses (plus any that aren't blank) are erased and written.
 - **Production mode.** Flash batch after batch with one key press.
 - **Traceability.** Every write and verify is logged to a CSV file with the chip's unique ID and the image CRC.
+- **Firmware updates from the app.** The settings page installs the newest firmware from GitHub, or any `.uf2`, on the Pico.
 - **Light and dark mode.** Switch with the sun/moon in the top right corner; dark is the default.
 - **Safeguards.** Some examples:
   - unsupported chips are refused;
@@ -37,5 +38,6 @@ HydraFlasher is a desktop app for reading, erasing, writing and verifying SPI fl
 | [Chip Detection](Chip-Detection) | Live scan, chip definitions, chip override, unknown and unsupported chips |
 | [Production Mode](Production-Mode) | Batch flashing and the flash log |
 | [Use Cases](Use-Cases) | Step-by-step recipes for common jobs |
+| [Settings](Settings) | Socket count, flashprog binary, firmware updates, notifications, resetting learned data |
 | [Troubleshooting](Troubleshooting) | Error messages and what to do about them |
 | [Reference](Reference) | Keyboard shortcuts, settings, files, LEDs, pinout |

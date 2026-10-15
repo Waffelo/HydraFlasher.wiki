@@ -63,7 +63,9 @@ Put a **10 kΩ resistor from each socket's /CS line to 3V3** (Pico pin 36). Wher
 
 The Pico is asked when it's plugged in (and when the app starts), or with **detect again** on the [settings page](Settings#hardware). The count runs up to the highest wired socket. A socket in between without a resistor shows as `not wired`: it isn't scanned, probed, included in ALL or available for jobs.
 
-Without a detection (firmware before 1.2, or a board without the resistors), the app uses the count set next to **otherwise**, 4 by default. To set the count by hand regardless of the board, pick a number instead of **auto**. It applies at once, but not while jobs run or wait.
+If the Pico finds **no pull-up resistors at all**, auto switches to **manual**, with your manual count, and says so once in the log (`No pull-up resistors found on the CS lines: socket count switched to manual …`). That way a board without the resistors, or with wiring you're still working on, doesn't change the socket row at every reconnect. After adding the resistors, press **detect again** on the [settings page](Settings#hardware): when it finds them, the count goes back to auto. With firmware before 1.2, which can't detect, auto uses the count set next to **otherwise**, 4 by default.
+
+**Keep the resistors connected to 3V3.** Tied only to each other, they still seem to work while the Pico runs (its other CS pins, driven high, feed the shared line), but while the Pico starts, resets or updates, nothing holds the CS lines high and all chips are selected at once. To set the count by hand regardless of the board, pick a number instead of **auto**. It applies at once, but not while jobs run or wait.
 
 The manual count is saved as `sockets` in the settings file (see [Files](#files)), auto as `sockets_auto`, and the last detected count as `sockets_detected`, which the app starts with so the cards don't change a moment after starting. If you edit the file by hand, close HydraFlasher first: it rewrites the file when it quits.
 

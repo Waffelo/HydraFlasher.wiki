@@ -14,6 +14,12 @@ The Pico isn't detected. Check the cable (some cables are charge-only), and chec
 **Dropping a file on the window does nothing**
 Drag and drop needs the optional `tkinterdnd2` package: `pip install tkinterdnd2`, then restart HydraFlasher. When it works, the socket header reads `drop an image to write`.
 
+**All three LEDs on the Pico stay lit**
+The LEDs are still wired to GP11 to GP13, where older firmware had them. Those pins are chip selects now; move the LEDs to GP16 / GP17 / GP18 (see [Updating from older firmware](Installation#updating-from-older-firmware)).
+
+**`The programmer's firmware has 6 CS lines, but "sockets" is …`**
+The Pico runs older firmware with six chip selects. Flash the current firmware (see [Installation](Installation#the-firmware)), or lower `sockets` to 6. Until then, jobs on the extra sockets are refused with `CS*n* has no CS line in the programmer's firmware`.
+
 **"Sudo required" every time**
 Your user can't open the serial port. Add yourself to `dialout` (or `uucp` on Arch) and log in again. See [Installation](Installation#serial-port-access-linux).
 
@@ -64,7 +70,7 @@ The chip is partially programmed. Write it again.
 | `Chip override … doesn't fit (…) – reset to Auto-detect` | A chip was inserted that the override doesn't fit, so the override was cleared |
 | `Identify unknown chip on CS*n*` | An automatic probe that learns a new chip type |
 | `Wait for the running/queued jobs first.` | Production mode can't be turned on while jobs run or wait |
-| `Config "sockets": … is not a number from 1 to 6 – using 4.` | The `sockets` value in the settings file is invalid; see [Socket count](Reference#socket-count) |
+| `Config "sockets": … is not a number from 1 to 10 – using 4.` | The `sockets` value in the settings file is invalid; see [Socket count](Reference#socket-count) |
 | `Drop a single image file.` | A folder or several files were dropped; drop one image |
 | `Drop the image on a socket card to write it, or on the log to verify the target.` | The file was dropped somewhere else in the window |
 | `Production mode: the batch image is fixed, the drop is ignored.` | Drops don't change the production image; untick production mode first |

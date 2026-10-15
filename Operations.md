@@ -58,14 +58,14 @@ Drag and drop needs the optional `tkinterdnd2` package (see [Installation](Insta
 
 ## ALL sockets (broadcast)
 
-With **ALL** selected, write and erase use chip-select **CS6**, which selects every socket at once. Identical chips are erased and written **in parallel**, as fast as a single chip.
+With **ALL** selected, write and erase use the **broadcast** chip select (`cs=10`, or `cs=6` on [older firmware](Installation#updating-from-older-firmware)), which selects every socket at once. Identical chips are erased and written **in parallel**, as fast as a single chip.
 
-There's a catch, and HydraFlasher handles it for you. During a broadcast every chip answers at the same time, so nothing can be *read* over CS6. A broadcast write therefore:
+There's a catch, and HydraFlasher handles it for you. During a broadcast every chip answers at the same time, so nothing can be *read* over the broadcast. A broadcast write therefore:
 
 1. re-probes the sockets and checks they still hold the chips you confirmed;
-2. erases all chips over CS6, so they all start with identical contents (flashprog reads the chip before writing);
-3. writes all chips over CS6;
-4. verifies **each chip on its own**, never over CS6.
+2. erases all chips over the broadcast, so they all start with identical contents (flashprog reads the chip before writing);
+3. writes all chips over the broadcast;
+4. verifies **each chip on its own**, never over the broadcast.
 
 All inserted chips must be the **same type**. Otherwise the ALL card shows `chip types differ` and broadcast write and erase are refused. Unsupported chips can't be used in a broadcast either.
 

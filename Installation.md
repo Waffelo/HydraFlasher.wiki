@@ -32,7 +32,7 @@ Without access, HydraFlasher asks for your sudo password and runs flashprog thro
 
 ## The firmware
 
-The Pico runs a modified [pico-serprog](https://github.com/opensensor/pico-serprog) with six chip-select lines, status LEDs and an on-device CRC32. Building needs the [Pico SDK](https://github.com/raspberrypi/pico-sdk): either set `PICO_SDK_PATH`, or put a `pico-sdk` checkout in or next to `firmware/`.
+The Pico runs a modified [pico-serprog](https://github.com/opensensor/pico-serprog) with ten chip-select lines, status LEDs and an on-device CRC32. Building needs the [Pico SDK](https://github.com/raspberrypi/pico-sdk): either set `PICO_SDK_PATH`, or put a `pico-sdk` checkout in or next to `firmware/`.
 
 ```sh
 cd firmware
@@ -51,9 +51,18 @@ cd firmware
 | SCK | GP2 |
 | MOSI | GP3 |
 | MISO | GP4 (pull-up) |
-| CS0 to CS5 | GP5 to GP10 |
-| LED busy / pass / fail | GP11 / GP12 / GP13 |
+| CS0 to CS9 | GP5 to GP14 |
+| LED busy / pass / fail | GP16 / GP17 / GP18 (pins 21 / 22 / 24, the other side of the board) |
 
-All sockets share SCK, MOSI and MISO; each socket has its own CS line. The app uses sockets CS0 to CS3 by default; boards with 1 to 6 sockets are supported (see [Socket count](Reference#socket-count)). CS6 is a broadcast that selects every socket at once (see [Operations](Operations#all-sockets-broadcast)).
+All sockets share SCK, MOSI and MISO; each socket has its own CS line. The app uses sockets CS0 to CS3 by default; boards with 1 to 10 sockets are supported (see [Socket count](Reference#socket-count)). A broadcast selects every socket at once (see [Operations](Operations#all-sockets-broadcast)).
+
+### Updating from older firmware
+
+Older HydraFlasher firmware had six chip selects (CS0 to CS5) and the LEDs on **GP11 / GP12 / GP13**. Those pins are now CS6 to CS8, and the LEDs moved to **GP16 / GP17 / GP18**. After flashing the new firmware onto an existing board:
+
+- **Move the three LEDs** to GP16 / GP17 / GP18 (Pico pins 21 / 22 / 24). LEDs left on GP11 to GP13 sit on chip-select lines, which idle high, so all three just stay lit.
+- Sockets CS0 to CS5 stay on the same pins, so the sockets need no rewiring.
+
+The app works with both: it asks the Pico how many chip selects it has and uses the right broadcast. With the old firmware, sockets beyond CS5 show `no CS line in firmware`.
 
 The firmware uses its own USB vendor ID (`0xCAFE`), so HydraFlasher finds and selects the right serial port automatically.

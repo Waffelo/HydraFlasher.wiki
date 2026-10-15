@@ -25,6 +25,7 @@ One card per socket (CS0 to CS3), plus **ALL** for broadcast. Click a card, or p
 | `N defs match` (yellow) | Several flashprog chip definitions fit this chip. You're asked which one when you start a job. |
 | `unsupported chip` (red) | flashprog has no definition for this chip, so it can't be used |
 | `working…` (orange, pulsing) | A job is using this socket right now |
+| `no CS line in firmware` (red) | More sockets are configured than the Pico's firmware has chip selects (see [Socket count](Reference#socket-count)) |
 | `◷ queued #n` (grey) | A job for this socket is waiting in the [queue](Job-Queue); #n is its place in line |
 | `✓ verified` / `✕ failed` | Result of the last write or verify |
 

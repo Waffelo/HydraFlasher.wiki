@@ -1,6 +1,6 @@
 # HydraFlasher user guide
 
-HydraFlasher is a desktop app for reading, erasing, writing and verifying SPI flash chips. It drives [flashprog](https://flashprog.org/) (or flashrom) with a Raspberry Pi Pico running the HydraFlasher firmware. One Pico serves **four sockets** at once (up to six, see [Socket count](Reference#socket-count)), so you can work through several chips without re-plugging the programmer.
+HydraFlasher is a desktop app for reading, erasing, writing and verifying SPI flash chips. It drives [flashprog](https://flashprog.org/) (or flashrom) with a Raspberry Pi Pico running the HydraFlasher firmware. One Pico serves **four sockets** at once (up to ten, see [Socket count](Reference#socket-count)), so you can work through several chips without re-plugging the programmer.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Waffelo/HydraFlasher/main/screenshot.png" alt="HydraFlasher main window" width="560">

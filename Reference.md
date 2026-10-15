@@ -11,7 +11,7 @@
 | Ctrl+W | Write |
 | Enter | Run batch (production mode) |
 | Esc | Stop |
-| Alt+1 to Alt+4 | Select socket CS0 to CS3 (up to Alt+6 with [more sockets](#socket-count)) |
+| Alt+1 to Alt+4 | Select socket CS0 to CS3 (Alt+1 to Alt+9, and Alt+0 for the 10th socket, with [more sockets](#socket-count)) |
 | Alt+A | Select ALL (broadcast); not with a single socket |
 | Ctrl+L | Clear the log |
 | Ctrl+C (also Ctrl+Shift+C, Ctrl+Insert) | In the log: copy the selected text |
@@ -45,25 +45,26 @@ The chip override and production mode are **not** remembered; they start as Auto
 
 ## Socket count
 
-The app shows **4 sockets** by default. If your board has a different number, set `sockets` in the settings file (see [Files](#files)) to a number from 1 to 6:
+The app shows **4 sockets** by default. If your board has a different number, set `sockets` in the settings file (see [Files](#files)) to a number from 1 to 10:
 
 ```json
-"sockets": 6,
+"sockets": 8,
 ```
 
 Close HydraFlasher before editing the file: it rewrites the settings when it quits, and it only reads the socket count when it starts.
 
-- **1 to 6 sockets** use CS0 to CS5 (GP5 to GP10, see [Pinout](#pinout)). Cards, shortcuts (Alt+1 to Alt+*n*) and the live scan follow the count.
+- **1 to 10 sockets** use CS0 to CS9 (GP5 to GP14, see [Pinout](#pinout)). Cards, shortcuts (Alt+1 to Alt+*n*, Alt+0 for the 10th) and the live scan follow the count.
+- **Older firmware** has only six chip selects (see [Updating from older firmware](Installation#updating-from-older-firmware)). With more than 6 sockets configured, the log warns once after connecting, the extra cards show `no CS line in firmware`, and jobs on them are refused.
 - **With a single socket** there's no ALL card and no Alt+A, since a broadcast would only reach that one chip.
-- **Any other value** (0, 7, text) logs `Config "sockets": … is not a number from 1 to 6 – using 4.` and the app uses 4.
+- **Any other value** (0, 11, text) logs `Config "sockets": … is not a number from 1 to 10 – using 4.` and the app uses 4.
 
 ## Status LEDs on the Pico
 
 | LED (GPIO) | Meaning |
 | --- | --- |
-| Orange (GP11) | A job is running |
-| Green (GP12) | The last job succeeded |
-| Red (GP13) | The last job failed |
+| Orange (GP16) | A job is running |
+| Green (GP17) | The last job succeeded |
+| Red (GP18) | The last job failed |
 | All off | Idle |
 
 ## Pinout
@@ -73,12 +74,14 @@ Close HydraFlasher before editing the file: it rewrites the settings when it qui
 | SCK | GP2 |
 | MOSI | GP3 |
 | MISO | GP4 (pull-up) |
-| CS0 to CS5 | GP5 to GP10 (the app uses CS0 to CS3 unless you [change the socket count](#socket-count)) |
-| CS6 | Not a pin: broadcast, selects all CS lines at once |
-| LEDs | GP11 / GP12 / GP13 |
+| CS0 to CS9 | GP5 to GP14 (the app uses CS0 to CS3 unless you [change the socket count](#socket-count)) |
+| CS10 | Not a pin: broadcast, selects all CS lines at once (CS6 on [older firmware](Installation#updating-from-older-firmware)) |
+| LEDs | GP16 / GP17 / GP18 |
+
+![Pico pinout: SPI, chip selects, LEDs, 3V3 and GND](pinout.png)
 
 ## Under the hood
 
 - Probe, read, erase, write and flashprog verify run the `flashprog` command; the socket is selected with the serprog option `cs=<n>`.
-- The live scan, verify on Pico, the blank check and the LEDs talk to the Pico directly over the same serial port, using custom serprog commands (`0x20` LED, `0x21` reboot to bootloader, `0x22` CRC32). HydraFlasher makes sure only one of the two uses the port at any moment.
+- The live scan, verify on Pico, the blank check and the LEDs talk to the Pico directly over the same serial port, using custom serprog commands (`0x20` LED, `0x21` reboot to bootloader, `0x22` CRC32, `0x23` number of chip selects). HydraFlasher makes sure only one of the two uses the port at any moment.
 - If the firmware doesn't support the CRC32 command, or the port needs sudo, verify on Pico and used blocks only quietly fall back to plain flashprog.

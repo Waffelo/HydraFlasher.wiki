@@ -10,7 +10,7 @@
 
 ### Header
 
-The logo and title on the left; on the right, the programmer's port (`● /dev/ttyACM0` in green when connected, `○ no programmer` in red) and, next to it, the **light/dark switch** and **⚙ settings**, which opens the [settings page](Settings). In dark mode it shows a sun with **light mode** next to it, in light mode a moon with **dark mode**: always the mode a click switches to; click it to switch. Dark is the default, and your choice is remembered.
+The logo and title on the left; on the right, the programmer's port (`● /dev/ttyACM0` in green when connected, `○ no programmer` in red, `● /dev/ttyACM0 · not responding` in yellow for a Pico that doesn't answer, see [Troubleshooting](Troubleshooting#starting-up)) and, next to it, the **light/dark switch** and **⚙ settings**, which opens the [settings page](Settings). In dark mode it shows a sun with **light mode** next to it, in light mode a moon with **dark mode**: always the mode a click switches to; click it to switch. Dark is the default, and your choice is remembered.
 
 ### Sockets
 

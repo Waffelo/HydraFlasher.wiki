@@ -18,7 +18,7 @@ Every change applies right away; there's no save button. The flashing options (f
 
 | Row | Shows |
 | --- | --- |
-| **on the Pico** | The firmware the connected Pico runs, for example `HydraFlasher 1.1 · 10 CS lines`. Firmware from before version 1.1 shows as `older firmware … · update recommended`. Under sudo (no direct access to the port) it can't be read. |
+| **on the Pico** | The firmware the connected Pico runs, for example `HydraFlasher 1.1 · 10 CS lines`. Firmware from before version 1.1 shows as `older firmware … · update recommended`. Under sudo (no direct access to the port) it can't be read. `not responding` means the Pico on the port doesn't answer (other, older or hung firmware): hold BOOTSEL while plugging it in, then install. `a Pico in bootloader mode` means one is plugged in as the `RPI-RP2` drive, ready for the install. |
 | **latest release** | The newest firmware published on GitHub, with its date, and `update available` when it's newer than the Pico's. **check again** asks GitHub once more. |
 
 ### Updating the firmware

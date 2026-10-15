@@ -8,6 +8,9 @@ Another HydraFlasher window is open, possibly on another desktop or hidden behin
 **HydraFlasher asks to locate flashprog/flashrom**
 Neither was found on your `PATH`. Install flashprog (recommended) or flashrom, or point HydraFlasher at the binary once; the choice is remembered.
 
+**`● /dev/ttyACM0 · not responding` (yellow), or "The Pico on … doesn't answer"**
+The port looks like HydraFlasher's, but the Pico on it doesn't answer: it runs other or older firmware, or its firmware hangs. HydraFlasher stops asking it for a while (and tries again every 30 s), and refuses jobs on it, so the window stays usable. To fix it, install HydraFlasher firmware: unplug the Pico, hold its **BOOTSEL** button while plugging it in, then [settings](Settings#updating-the-firmware) → **latest** or **from file…**. A Pico that hangs can't restart itself into its bootloader, which is why the button is needed.
+
 **`○ no programmer` stays red**
 The Pico isn't detected. Check the cable (some cables are charge-only), and check that the Pico runs the HydraFlasher firmware (see [Installation](Installation#the-firmware)). Press ↻ to list all serial ports.
 

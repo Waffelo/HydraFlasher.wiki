@@ -110,6 +110,8 @@ GitHub couldn't be reached (offline, proxy, rate limit). **check again** later; 
 
 ## Still stuck?
 
+When you report a problem, include the app version and the Pico's firmware version from the [settings page](Settings).
+
 The log shows every flashprog command HydraFlasher ran (lines starting with `$`). Select the command and press Ctrl+C to copy it, then run it yourself in a terminal; that often gives more detail. Close HydraFlasher first, so the two don't share the port.
 
 To ask someone for help, right-click the log → **Copy all** and paste the whole log into your message.

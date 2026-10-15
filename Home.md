@@ -8,6 +8,7 @@ HydraFlasher is a desktop app for reading, erasing, writing and verifying SPI fl
 
 ## What it does
 
+- **Automatic socket count.** With a pull-up resistor per socket, the Pico tells the app how many sockets the board has.
 - **Live socket detection.** Every socket is scanned once a second, so inserting or removing a chip shows up immediately, with its type and unique ID.
 - **All the usual operations** (probe, read, verify, erase, write) on one socket or on all of them.
 - **Broadcast writes.** Identical chips are erased and written all at once, then verified one by one.

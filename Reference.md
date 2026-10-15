@@ -37,7 +37,7 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 The settings file remembers:
 
 - the port, the speed and the selected socket;
-- the number of sockets (`sockets`, see [Socket count](#socket-count)) and their names (`socket_names`);
+- the socket count: auto or manual (`sockets_auto`, `sockets`, `sockets_detected`, see [Socket count](#socket-count)) and the socket names (`socket_names`);
 - the live scan settings (`live_scan`, `scan_interval`, `scan_speed`) and whether the status LEDs are on (`leds`);
 - the toggles: force, progress, skip verify, verify on Pico, used blocks only and one-by-one;
 - the light or dark theme and whether desktop notifications are on;
@@ -49,9 +49,23 @@ The chip override and production mode are **not** remembered; they start as Auto
 
 ## Socket count
 
-The app shows **4 sockets** by default. If your board has a different number, change **sockets** on the [settings page](Settings) to a number from 1 to 10. It applies at once, but not while jobs run or wait.
+By default the socket count is **detected**: with firmware 1.2 or newer, the Pico reports which CS lines lead to a socket, and the app shows exactly those. This needs one resistor per socket on your board:
 
-It's saved as `sockets` in the settings file (see [Files](#files)). If you edit the file by hand, close HydraFlasher first: it rewrites the file when it quits.
+```
+Pico GPIO (CS) ───────●──────── socket /CS
+                      │
+                    10 kΩ
+                      │
+                     3V3
+```
+
+Put a **10 kΩ resistor from each socket's /CS line to 3V3** (Pico pin 36). Where along the wire doesn't matter; on a breadboard, the CS row and the + rail. It's good practice anyway: it keeps the chips deselected while the Pico starts. To detect, the Pico briefly reads each CS pin as an input against its own weak pull-down (50–80 kΩ): a line with the resistor reads high, an open one low. Values from 4.7 kΩ to 10 kΩ work; 22 kΩ or more is too weak.
+
+The Pico is asked when it's plugged in (and when the app starts), or with **detect again** on the [settings page](Settings#hardware). The count runs up to the highest wired socket. A socket in between without a resistor shows as `not wired`: it isn't scanned, probed, included in ALL or available for jobs.
+
+Without a detection (firmware before 1.2, or a board without the resistors), the app uses the count set next to **otherwise**, 4 by default. To set the count by hand regardless of the board, pick a number instead of **auto**. It applies at once, but not while jobs run or wait.
+
+The manual count is saved as `sockets` in the settings file (see [Files](#files)), auto as `sockets_auto`, and the last detected count as `sockets_detected`, which the app starts with so the cards don't change a moment after starting. If you edit the file by hand, close HydraFlasher first: it rewrites the file when it quits.
 
 - **1 to 10 sockets** use CS0 to CS9 (GP5 to GP14, see [Pinout](#pinout)). Cards, shortcuts (Alt+1 to Alt+*n*, Alt+0 for the 10th) and the live scan follow the count.
 - **Older firmware** has only six chip selects (see [Updating from older firmware](Installation#updating-from-older-firmware)). With more than 6 sockets configured, the log warns once after connecting, the extra cards show `no CS line in firmware`, and jobs on them are refused.
@@ -85,5 +99,5 @@ They can be turned off on the [settings page](Settings#hardware) (**status LEDs*
 ## Under the hood
 
 - Probe, read, erase, write and flashprog verify run the `flashprog` command; the socket is selected with the serprog option `cs=<n>`.
-- The live scan, verify on Pico, the blank check and the LEDs talk to the Pico directly over the same serial port, using custom serprog commands (`0x20` LED, `0x21` reboot to bootloader, `0x22` CRC32, `0x23` number of chip selects). The firmware version comes from serprog's standard program-name query (`HydraFlasher 1.1`). HydraFlasher makes sure only one of the two uses the port at any moment.
+- The live scan, verify on Pico, the blank check and the LEDs talk to the Pico directly over the same serial port, using custom serprog commands (`0x20` LED, `0x21` reboot to bootloader, `0x22` CRC32, `0x23` number of chip selects, `0x24` wired sockets). The firmware version comes from serprog's standard program-name query (`HydraFlasher 1.1`). HydraFlasher makes sure only one of the two uses the port at any moment.
 - If the firmware doesn't support the CRC32 command, or the port needs sudo, verify on Pico and used blocks only quietly fall back to plain flashprog.

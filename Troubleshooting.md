@@ -69,6 +69,12 @@ The chip is partially programmed. Write it again.
 **Chips seem to be inserted and removed on their own**
 The live scan reads garbled IDs, usually because of long wires or a loose adapter. Lower **live scan → at** on the [settings page](Settings#hardware) (for example to 2M), or turn the scan off.
 
+**A socket shows `not wired`, or the wrong number of sockets appears**
+The socket count comes from the pull-up resistors on the CS lines. A socket without one isn't detected: check that a 10 kΩ resistor connects its /CS line to 3V3 (not to GND, and not in series with the CS wire), then **detect again** on the [settings page](Settings#hardware). To ignore the detection, pick the count by hand there instead of **auto**. See [Socket count](Reference#socket-count).
+
+**The settings say `the firmware can't detect (needs 1.2)`**
+Detecting the sockets needs firmware 1.2 or newer: install it from the [settings page](Settings#updating-the-firmware). Until then the **otherwise** count is used.
+
 **The LEDs on the Pico stay dark**
 Check **status LEDs** on the [settings page](Settings#hardware), and that the LEDs are wired to GP16 / GP17 / GP18 (see [Pinout](Reference#pinout)).
 

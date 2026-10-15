@@ -56,7 +56,7 @@ cd firmware
 | CS0 to CS9 | GP5 to GP14 |
 | LED busy / pass / fail | GP16 / GP17 / GP18 (pins 21 / 22 / 24, the other side of the board) |
 
-All sockets share SCK, MOSI and MISO; each socket has its own CS line. The app uses sockets CS0 to CS3 by default; boards with 1 to 10 sockets are supported (see [Socket count](Reference#socket-count)). A broadcast selects every socket at once (see [Operations](Operations#all-sockets-broadcast)).
+All sockets share SCK, MOSI and MISO; each socket has its own CS line. The app uses sockets CS0 to CS3 by default; boards with 1 to 10 sockets are supported. With a **10 kΩ pull-up from each socket's /CS to 3V3**, the app detects how many sockets your board has by itself (firmware 1.2 or newer, see [Socket count](Reference#socket-count)). A broadcast selects every socket at once (see [Operations](Operations#all-sockets-broadcast)).
 
 ### Updating from older firmware
 

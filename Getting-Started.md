@@ -32,6 +32,8 @@ The **ALL** card shows how many identical chips are inserted, or `chip types dif
 
 While a job runs or waits, a red line under the cards reads **"DO NOT remove or add chips while tasks run."**
 
+You can also drag an image file from your file manager onto a card to write it to that socket (see [Drag and drop](Operations#drag-and-drop)).
+
 ### Settings
 
 | Setting | What it does |
@@ -57,7 +59,11 @@ A greyed-out button can't be used right now; click it to see why. This happens t
 
 ### Status line and log
 
-The status line shows the running job, its step, elapsed time, the number of queued jobs and a progress bar. The log below lists every job with its steps, the exact flashprog command and the result. Ctrl+L clears the log.
+The status line shows the running job, its step, elapsed time, the number of queued jobs and a progress bar.
+
+**Time left.** Once a job has run before, the status line shows the time left instead of the elapsed time: `~35s left`. With jobs in the queue it adds the total, for example `2 queued, ~1m 50s total`. If a job takes longer than usual, it shows `50s, usually 42s`. HydraFlasher learns these times from your own successful jobs, separately for each operation, socket count, chip type, image size and setting (speed, verify on Pico, used blocks only, skip verify), so the first run of a new kind of job has no estimate. A job with a different image of the same size is estimated from the earlier ones.
+
+The log below lists every job with its steps, the exact flashprog command and the result. Ctrl+L clears the log. Dropping an image on the log verifies the selected target against it (see [Drag and drop](Operations#drag-and-drop)).
 
 How to read it:
 

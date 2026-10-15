@@ -9,9 +9,11 @@ Requirements: Python 3.8 or newer with Tk, and `flashprog` or `flashrom`.
 ```sh
 git clone https://github.com/Waffelo/HydraFlasher.git
 cd HydraFlasher
-pip install -r requirements.txt     # customtkinter, pyserial, plyer (optional: desktop notifications)
+pip install -r requirements.txt     # customtkinter, pyserial, plus the optional plyer and tkinterdnd2
 python3 HydraFlasher.py
 ```
+
+Two packages are optional: `plyer` shows desktop notifications when a job ends, and `tkinterdnd2` lets you [drag and drop](Operations#drag-and-drop) images onto the window. Without them those features are simply off.
 
 On first launch HydraFlasher looks for `flashprog`, then `flashrom`, on your `PATH` and in the usual install folders. If it finds neither, it asks you to locate the binary once and remembers the choice.
 

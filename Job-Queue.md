@@ -6,7 +6,7 @@ All sockets share one SPI bus, so only one chip can be talked to at a time. Inst
 
 1. Start a job, for example **write** on CS0.
 2. While it runs, select another socket (click it, or Alt+2) and press **write**, **verify**, **read** or **erase**. Confirm as usual.
-3. The job is queued: its card shows a grey `◷ queued #1` (the running socket stays orange), and the status line shows `1 queued`.
+3. The job is queued: its card shows a grey `◷ queued #1` (the running socket stays orange), and the status line shows `1 queued`, plus the time until the whole queue is done once every job in it has run before (see [Status line](Getting-Started#status-line-and-log)).
 4. When CS0 is done, the next job starts by itself.
 
 Each queued job keeps the settings it had when you started it (image, speed, chip definition, verify options). Changing settings afterwards doesn't affect jobs that are already waiting.

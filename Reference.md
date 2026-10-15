@@ -17,6 +17,8 @@
 | Ctrl+C (also Ctrl+Shift+C, Ctrl+Insert) | In the log: copy the selected text |
 | Ctrl+A | In the log: select everything |
 | Right-click | In the log: Copy, Copy all, Select all |
+| Drop a file on a socket card | Write it to that socket (see [Drag and drop](Operations#drag-and-drop)) |
+| Drop a file on the log | Verify the selected target against it |
 | Ctrl+Q | Quit |
 
 Shortcuts are ignored while you're typing in a text field (for example the port box), so Ctrl+V still pastes there. Click anywhere outside the field to use them again.
@@ -35,7 +37,8 @@ The settings file remembers:
 - the toggles: force, progress, skip verify, verify on Pico, used blocks only and one-by-one;
 - the light or dark theme;
 - the flashprog path, the last folder and the recent files;
-- the chip names learned from probes.
+- the chip names learned from probes;
+- how long your jobs usually take, for the [time left](Getting-Started#status-line-and-log) estimate (`job_times`).
 
 The chip override and production mode are **not** remembered; they start as Auto-detect and off.
 

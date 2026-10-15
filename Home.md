@@ -13,6 +13,8 @@ HydraFlasher is a desktop app for reading, erasing, writing and verifying SPI fl
 - **Broadcast writes.** Identical chips are erased and written all at once, then verified one by one.
 - **One-by-one.** With ALL, the same image can also go to each socket in turn, for chips that differ.
 - **Job queue.** Start jobs on other sockets while one is running; they run in turn.
+- **Time left.** Jobs you've run before show how long they still need, and the queue shows its total.
+- **Drag and drop.** Drop an image on a socket to write it, or on the log to verify it.
 - **Fast checks on the Pico.** Verifies and blank checks run as a CRC32 on the Pico itself, instead of reading the whole chip back over USB.
 - **Partial writes.** Only the 64 KiB blocks your image actually uses (plus any that aren't blank) are erased and written.
 - **Production mode.** Flash batch after batch with one key press.

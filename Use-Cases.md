@@ -10,7 +10,7 @@ Keep the backup somewhere other than the folder you flash from.
 
 ## Flash one chip
 
-1. Click the socket, press **write**, pick the image.
+1. Click the socket, press **write**, pick the image. Or just drag the image onto the socket's card.
 2. If the size doesn't match, accept the pad or truncate offer, but only if you know the image is meant for this chip.
 3. Confirm. Blank check, write and verify run automatically; the card shows `✓ verified` at the end.
 

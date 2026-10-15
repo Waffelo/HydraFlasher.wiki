@@ -11,6 +11,9 @@ Neither was found on your `PATH`. Install flashprog (recommended) or flashrom, o
 **`○ no programmer` stays red**
 The Pico isn't detected. Check the cable (some cables are charge-only), and check that the Pico runs the HydraFlasher firmware (see [Installation](Installation#the-firmware)). Press ↻ to list all serial ports.
 
+**Dropping a file on the window does nothing**
+Drag and drop needs the optional `tkinterdnd2` package: `pip install tkinterdnd2`, then restart HydraFlasher. When it works, the socket header reads `drop an image to write`.
+
 **"Sudo required" every time**
 Your user can't open the serial port. Add yourself to `dialout` (or `uucp` on Arch) and log in again. See [Installation](Installation#serial-port-access-linux).
 
@@ -61,6 +64,9 @@ The chip is partially programmed. Write it again.
 | `Chip override … doesn't fit (…) – reset to Auto-detect` | A chip was inserted that the override doesn't fit, so the override was cleared |
 | `Identify unknown chip on CS*n*` | An automatic probe that learns a new chip type |
 | `Wait for the running/queued jobs first.` | Production mode can't be turned on while jobs run or wait |
+| `Drop a single image file.` | A folder or several files were dropped; drop one image |
+| `Drop the image on a socket card to write it, or on the log to verify the target.` | The file was dropped somewhere else in the window |
+| `Production mode: the batch image is fixed, the drop is ignored.` | Drops don't change the production image; untick production mode first |
 
 ## Still stuck?
 

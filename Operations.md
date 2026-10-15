@@ -45,6 +45,17 @@ Before writing you confirm the image and the target. If the image size doesn't m
 - **image too big:** truncate it to the chip size and save a copy as `<name>_truncated.bin`;
 - **image too small:** pad it with `0xFF` up to the chip size and save a copy as `<name>_padded.bin`.
 
+## Drag and drop
+
+Instead of using the file dialog, drag an image file from your file manager onto the window:
+
+- **onto a socket card** (CS0 to CS3, or ALL): selects that socket and writes the image to it. It's exactly like pressing **write** and picking the file: the size check, the pad/truncate offer and the "Flash it" confirmation all still come first, and while another job runs it's [queued](Job-Queue).
+- **onto the log**: verifies the selected target against the image, like **verify**.
+
+The card or log turns green while a file is over it. Dropping anywhere else, or dropping a folder or several files at once, only logs a hint. In [production mode](Production-Mode) drops are ignored, because the batch image is fixed.
+
+Drag and drop needs the optional `tkinterdnd2` package (see [Installation](Installation#the-app)). When it's installed, the socket header reads `drop an image to write` and the welcome text in the log has a tip about it.
+
 ## ALL sockets (broadcast)
 
 With **ALL** selected, write and erase use chip-select **CS6**, which selects every socket at once. Identical chips are erased and written **in parallel**, as fast as a single chip.

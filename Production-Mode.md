@@ -22,6 +22,8 @@ Rules in production mode:
 - With ALL as a broadcast, all chips must be the same type.
 - With ALL and **one-by-one**, a batch writes and verifies each socket in turn, as one job. The chips may differ: a socket whose chip doesn't fit the image fails on its own, counts as failed, and the batch goes on with the others. The batch result then says, for example, `1/3 socket(s) failed (CS1)`.
 - Jobs aren't [queued](Job-Queue) in production mode, so one batch runs at a time.
+- Images [dropped](Operations#drag-and-drop) on the window are ignored; the batch image stays the one you picked.
+- From the second batch on, the status line shows how long the batch usually takes (`~35s left`).
 
 Untick **production mode** to stop. The log then shows the totals (`n batch(es), ✓ ok ✕ failed`).
 

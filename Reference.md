@@ -37,7 +37,8 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 The settings file remembers:
 
 - the port, the speed and the selected socket;
-- the number of sockets (`sockets`, see [Socket count](#socket-count));
+- the number of sockets (`sockets`, see [Socket count](#socket-count)) and their names (`socket_names`);
+- the live scan settings (`live_scan`, `scan_interval`, `scan_speed`) and whether the status LEDs are on (`leds`);
 - the toggles: force, progress, skip verify, verify on Pico, used blocks only and one-by-one;
 - the light or dark theme and whether desktop notifications are on;
 - the flashprog path, the last folder and the recent files;
@@ -65,6 +66,8 @@ It's saved as `sockets` in the settings file (see [Files](#files)). If you edit 
 | Green (GP17) | The last job succeeded |
 | Red (GP18) | The last job failed |
 | All off | Idle |
+
+They can be turned off on the [settings page](Settings#hardware) (**status LEDs**).
 
 ## Pinout
 

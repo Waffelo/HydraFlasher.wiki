@@ -14,7 +14,7 @@ The logo and title on the left; on the right, the programmer's port (`● /dev/t
 
 ### Sockets
 
-One card per socket (CS0 to CS3), plus **ALL** for broadcast. Click a card, or press Alt+1 to Alt+4 or Alt+A, to choose the target for the buttons below. The number of sockets can be changed in the settings file (see [Socket count](Reference#socket-count)); with a single socket there's no ALL card. The light and the text show the socket's state:
+One card per socket (CS0 to CS3), plus **ALL** for broadcast. Click a card, or press Alt+1 to Alt+4 or Alt+A, to choose the target for the buttons below. The number of sockets is set on the [settings page](Settings#hardware) (see [Socket count](Reference#socket-count)); with a single socket there's no ALL card. A socket can also get a name there: its card then shows the name as the title and the CS number in the corner. The light and the text show the socket's state:
 
 | Card shows | Meaning |
 | --- | --- |

@@ -9,6 +9,9 @@ Every change applies right away; there's no save button. The flashing options (f
 | Setting | What it does |
 | --- | --- |
 | **sockets** | How many sockets your board has, 1 to 10. The socket cards, targets, Alt shortcuts and the live scan change at once. Not possible while jobs run or wait, or in [production mode](Production-Mode). See [Socket count](Reference#socket-count). |
+| **socket names** | A name for each socket, up to 16 characters, for example `BIOS` or `EC`. The card shows the name as its title, with the CS number in the corner, and the log says `CS1 EC` wherever it means that socket. Leave a field empty for no name. The [flash log](Production-Mode#flash-log) keeps the plain CS number. |
+| **live scan** | The scan that notices chips being inserted or removed (see [Live scan](Chip-Detection#live-scan)): on or off, how often (**every** 0.5, 1, 2 or 5 s; 1 s is the default) and at which SPI clock (**at** 1M to 12M; 8M is the default). Lower the clock if chips seem to appear and disappear on their own, for example with long wires. |
+| **status LEDs** | Whether the Pico's LEDs show the job state (see [Status LEDs](Reference#status-leds-on-the-pico)). Turning them off switches off the one that's lit. |
 | **flashprog** | The flashprog or flashrom program HydraFlasher runs, with its version. **change…** picks another one, **auto-detect** looks for flashprog, then flashrom, on your `PATH` and in the usual folders. A program that doesn't answer like flashprog or flashrom is only used after you confirm. |
 
 ## Firmware

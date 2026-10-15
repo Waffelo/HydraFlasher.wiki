@@ -61,6 +61,14 @@ When the job's turn came, the socket was empty or held a chip of a different siz
 **A write was stopped or failed halfway**
 The chip is partially programmed. Write it again.
 
+## Sockets and LEDs
+
+**Chips seem to be inserted and removed on their own**
+The live scan reads garbled IDs, usually because of long wires or a loose adapter. Lower **live scan → at** on the [settings page](Settings#hardware) (for example to 2M), or turn the scan off.
+
+**The LEDs on the Pico stay dark**
+Check **status LEDs** on the [settings page](Settings#hardware), and that the LEDs are wired to GP16 / GP17 / GP18 (see [Pinout](Reference#pinout)).
+
 ## Firmware updates
 
 **"… can't be installed: not a UF2 file"** or **"… made for another chip"**

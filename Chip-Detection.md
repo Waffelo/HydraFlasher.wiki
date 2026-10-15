@@ -4,6 +4,12 @@
 
 While no job is running, HydraFlasher reads the **JEDEC ID** of every socket once a second, plus the 64-bit **unique ID** on Winbond chips. That's how cards update the moment you insert or remove a chip, and how the [flash log](Production-Mode#flash-log) knows exactly which chip was flashed.
 
+How often it reads, and at which SPI clock, is set on the [settings page](Settings#hardware), where the scan can also be turned off. With the scan off:
+
+- cards only change after jobs and probes, and the socket header reads `scan off` instead of `live`;
+- new chips aren't identified automatically: probe them;
+- the [queue](Job-Queue#between-jobs) still checks the sockets between jobs, so a queued job never works with a chip that was swapped meanwhile.
+
 The scan needs direct access to the serial port. Under sudo (see [Installation](Installation#serial-port-access-linux)) it's off, and chips only show up after a probe.
 
 ## Chip names

@@ -43,7 +43,7 @@ The chips in the sockets aren't touched. Updating isn't possible while jobs run 
 
 | Setting | What it does |
 | --- | --- |
-| **notifications** | A desktop notification with the hydra icon when a job ends, only while the HydraFlasher window isn't focused (otherwise the result is in front of you). It closes by itself after 6 seconds. A probe only notifies when it fails. On Linux it needs `notify-send` (package `libnotify-bin` or `libnotify`), on Windows the optional `plyer` package (included in the downloads). |
+| **notifications** | A desktop notification with the hydra icon when a job ends, only while the HydraFlasher window isn't focused (otherwise the result is in front of you). It closes by itself after 6 seconds. A probe only notifies when it fails. Independently of this setting, the HydraFlasher entry in the taskbar lights up when a job ends while you're in another window (on Linux until you switch back, on Windows it flashes). On Linux it needs `notify-send` (package `libnotify-bin` or `libnotify`), on Windows the optional `plyer` package (included in the downloads). |
 | **drag and drop** | Shows whether [drag and drop](Operations#drag-and-drop) is available (it needs the optional `tkinterdnd2` package). |
 | **chip IDs** · forget | Forgets the chip types learned from probes (see [Chip Detection](Chip-Detection)). Inserted chips are identified again with a probe. |
 | **time estimates** · reset | Forgets how long your jobs took, so the [time left](Getting-Started#status-line-and-log) estimate starts over. |

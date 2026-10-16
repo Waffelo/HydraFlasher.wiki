@@ -95,6 +95,9 @@ Check **status LEDs** on the [settings page](Settings#hardware), and that the LE
 
 ## Firmware updates
 
+**`… doesn't match the checksum GitHub lists for it (damaged download?) – not installed`**
+The downloaded firmware differs from the file in the release: the download was damaged or altered on the way. Nothing was copied to the Pico. Try **latest** again; if it keeps failing, download the `.uf2` from the [release page](https://github.com/Waffelo/HydraFlasher/releases) and use **from file…**.
+
 **"… can't be installed: not a UF2 file"** or **"… made for another chip"**
 The file isn't firmware for the Pico (RP2040). Use the `.uf2` from a [release](Settings#firmware) or from `firmware/build/`.
 

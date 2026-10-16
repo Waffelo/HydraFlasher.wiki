@@ -1,6 +1,6 @@
 # Operations
 
-Every button acts on the **target** selected in the socket row: one socket (CS0 to CS3, or as many as [configured](Reference#socket-count)), or **ALL**. The exact flashprog command of each step is printed in the log.
+Every button acts on the **target** selected in the socket row: one socket (as many as your board has, see [Socket count](Reference#socket-count)), or **ALL**. The exact flashprog command of each step is printed in the log.
 
 ## Probe
 

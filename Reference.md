@@ -11,7 +11,7 @@
 | Ctrl+W | Write |
 | Enter | Run batch (production mode) |
 | Esc | Stop |
-| Alt+1 to Alt+4 | Select socket CS0 to CS3 (Alt+1 to Alt+9, and Alt+0 for the 10th socket, with [more sockets](#socket-count)) |
+| Alt+1 to Alt+9, Alt+0 | Select socket CS0 to CS8, and CS9 (the 10th) with Alt+0, as far as the board has [sockets](#socket-count) |
 | Alt+A | Select ALL (broadcast); not with a single socket |
 | Ctrl+L | Clear the log |
 | Ctrl+, | Open or close the [settings page](Settings) |
@@ -30,6 +30,7 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 | What | Linux / macOS | Windows |
 | --- | --- | --- |
 | Settings | `~/.config/hydra_flasher.json` | `~/.hydra_flasher.json` |
+| Unreadable settings, kept aside | `~/.config/hydra_flasher.json.broken` | `~/.hydra_flasher.json.broken` |
 | Flash log | `~/.local/share/hydra-flasher/flash_log.csv` | `%APPDATA%\HydraFlasher\flash_log.csv` |
 | Cleared flash logs | `~/.local/share/hydra-flasher/flash_log-<date>.csv` | `%APPDATA%\HydraFlasher\flash_log-<date>.csv` |
 | Windows install (installer) | — | `C:\Program Files\HydraFlasher\` (or your user's programs folder) |
@@ -94,7 +95,7 @@ They can be turned off on the [settings page](Settings#hardware) (**status LEDs*
 | SCK | GP2 |
 | MOSI | GP3 |
 | MISO | GP4 (pull-up) |
-| CS0 to CS9 | GP5 to GP14 (the app uses CS0 to CS3 unless you [change the socket count](#socket-count)) |
+| CS0 to CS9 | GP5 to GP14 (the app shows as many as are wired, see [socket count](#socket-count)) |
 | CS10 | Not a pin: broadcast, selects all CS lines at once (CS6 on [older firmware](Installation#updating-from-older-firmware)) |
 | LEDs | GP16 / GP17 / GP18 |
 

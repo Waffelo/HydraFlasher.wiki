@@ -54,7 +54,7 @@ The file itself has one row per chip and operation:
 | `unique_id` | The chip's unique ID (Winbond chips), for tracing a single chip |
 | `chip` | flashprog chip name |
 | `operation` | `write` or `verify` |
-| `image` | Image file |
+| `image` | Image file name (one starting with `=`, `+`, `-` or `@` gets a leading `'`, so a spreadsheet doesn't run it as a formula) |
 | `image_crc32` | CRC32 of the image, to prove which image a chip got |
 | `result` | `pass` or `fail` |
 | `seconds` | How long it took |

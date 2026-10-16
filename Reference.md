@@ -15,7 +15,7 @@
 | Alt+A | Select ALL (broadcast); not with a single socket |
 | Ctrl+L | Clear the log |
 | Ctrl+, | Open or close the [settings page](Settings) |
-| Esc | On the settings page, while no job runs: back to the main view |
+| Esc | On the settings or flash history page, while no job runs: back to the main view |
 | Ctrl+C (also Ctrl+Shift+C, Ctrl+Insert) | In the log: copy the selected text |
 | Ctrl+A | In the log: select everything |
 | Right-click | In the log: Copy, Copy all, Select all |
@@ -31,6 +31,7 @@ Shortcuts are ignored while you're typing in a text field (for example the port 
 | --- | --- | --- |
 | Settings | `~/.config/hydra_flasher.json` | `~/.hydra_flasher.json` |
 | Flash log | `~/.local/share/hydra-flasher/flash_log.csv` | `%APPDATA%\HydraFlasher\flash_log.csv` |
+| Cleared flash logs | `~/.local/share/hydra-flasher/flash_log-<date>.csv` | `%APPDATA%\HydraFlasher\flash_log-<date>.csv` |
 | Windows install (installer) | — | `C:\Program Files\HydraFlasher\` (or your user's programs folder) |
 | Downloaded firmware | `~/.local/share/hydra-flasher/firmware/` | `%APPDATA%\HydraFlasher\firmware\` |
 | Instance lock | `~/.local/share/hydra-flasher/hydra_flasher.lock` | `%APPDATA%\HydraFlasher\hydra_flasher.lock` |

@@ -53,7 +53,7 @@ The options for the operations. Everything else (socket count, flashprog binary,
 | **production mode** | See [Production Mode](Production-Mode) |
 | **one-by-one** | Only shown while ALL is selected: write sends the image to each socket in turn instead of to all at once, so the chips may differ (see [Operations](Operations#one-by-one)) |
 | **recent files ▸** | Write or verify a recently used image again |
-| **flash log ▸** | Opens the CSV log of every write and verify |
+| **flash log ▸** | Opens the [flash history](Production-Mode#flash-log): every write and verify, with export and clear |
 
 ### Buttons
 

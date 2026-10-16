@@ -34,7 +34,15 @@ Every write and verify, in production and in normal use, is appended to a CSV fi
 - Linux/macOS: `~/.local/share/hydra-flasher/flash_log.csv`
 - Windows: `%APPDATA%\HydraFlasher\flash_log.csv`
 
-**flash log ▸** opens it. One row per chip and operation:
+**flash log ▸** opens the **flash history** page: the newest entries as a table (time, socket with its name, chip, operation, image, ✓ pass / ✕ fail, how long it took; production rows show their batch as `write #3`). The newest 1000 are shown.
+
+- **show:** `all`, `failures` or `today`. The line next to it counts the entries and failures.
+- **export CSV…** saves a copy of the whole file anywhere, for example to hand over with a batch.
+- **open folder** opens the data folder with the file and its archives.
+- **clear…** starts an empty log. The old entries aren't deleted: the file is renamed to `flash_log-<date>.csv` in the same folder.
+- **← back** or Esc returns to the main view.
+
+The file itself has one row per chip and operation:
 
 | Column | Content |
 | --- | --- |

@@ -12,7 +12,7 @@ The easiest way: download the newest **App** release from [Releases](https://git
 | --- | --- | --- |
 | Windows | `HydraFlasher-Setup-<version>.exe` | Installer: Start-menu entry, optional desktop icon, uninstall via Windows settings. Installing a newer version updates the old one. |
 | Windows | `HydraFlasher-<version>-portable.exe` | Runs without installing, from anywhere (a USB stick too). It unpacks itself at every start, which takes a few seconds. |
-| Linux | `HydraFlasher-<version>-x86_64.AppImage` | `chmod +x HydraFlasher-*.AppImage`, then run it. Needs a distribution from 2022 or newer; some need the `libfuse2` package. |
+| Linux | `HydraFlasher-<version>-x86_64.AppImage` | `chmod +x HydraFlasher-*.AppImage`, then run it. Needs a distribution from 2022 or newer, and FUSE: if it doesn't start, install `fuse3` (`sudo apt install fuse3`), or start it with `--appimage-extract-and-run`. |
 
 Windows may show "Windows protected your PC" (the app isn't signed with a paid certificate): **More info → Run anyway**. Some antivirus programs are wary of the portable `.exe`; the installer is less likely to be flagged.
 

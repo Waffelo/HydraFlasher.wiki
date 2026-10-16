@@ -43,12 +43,12 @@ The chips in the sockets aren't touched. Updating isn't possible while jobs run 
 
 | Setting | What it does |
 | --- | --- |
-| **notifications** | A desktop notification when a job ends; it closes by itself after 6 seconds. A probe only notifies when it fails. On Linux it needs `notify-send` (package `libnotify-bin` or `libnotify`), on Windows the optional `plyer` package (included in the downloads). |
+| **notifications** | A desktop notification with the hydra icon when a job ends, only while the HydraFlasher window isn't focused (otherwise the result is in front of you). It closes by itself after 6 seconds. A probe only notifies when it fails. On Linux it needs `notify-send` (package `libnotify-bin` or `libnotify`), on Windows the optional `plyer` package (included in the downloads). |
 | **drag and drop** | Shows whether [drag and drop](Operations#drag-and-drop) is available (it needs the optional `tkinterdnd2` package). |
 | **chip IDs** · forget | Forgets the chip types learned from probes (see [Chip Detection](Chip-Detection)). Inserted chips are identified again with a probe. |
 | **time estimates** · reset | Forgets how long your jobs took, so the [time left](Getting-Started#status-line-and-log) estimate starts over. |
 | **recent files** · clear | Empties the **recent files ▸** list. |
-| **version** | The app's version, for example `HydraFlasher 1.0.0` (newer versions: [Releases](https://github.com/Waffelo/HydraFlasher/releases)). When it runs from a git checkout, also the commit (`git 15d0a93`), with `modified` if files were changed locally. Mention it when you report a problem. The Pico's firmware has its own version, shown under [firmware](#firmware). |
+| **version** | The app's version, for example `HydraFlasher 1.0.0` (newer versions: [Releases](https://github.com/Waffelo/HydraFlasher/releases)). Also the git commit it was built from (`git 15d0a93`): for a packaged download the build's commit, from a git checkout the current one, with `modified` if files were changed locally. Mention it when you report a problem. The Pico's firmware has its own version, shown under [firmware](#firmware). |
 | **files** | Where the settings file and the data folder (flash log, downloaded firmware) are, see [Files](Reference#files). |
 
 At the very bottom, **Vibed by Waffelo** and the repository link open the [HydraFlasher repository](https://github.com/Waffelo/HydraFlasher) in your browser.

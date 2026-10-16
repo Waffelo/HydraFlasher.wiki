@@ -20,6 +20,12 @@ Drag and drop needs the optional `tkinterdnd2` package: `pip install tkinterdnd2
 **Buttons that open a file (write, verify, read, firmware from file…) do nothing**
 A bug in the 1.0.0 AppImage: the system's file dialog (kdialog) couldn't start inside it. Update to a newer AppImage. Until then, drag the file onto a socket card or the log instead.
 
+**The AppImage doesn't start (`fuse: failed to exec fusermount`, `Cannot mount AppImage`)**
+An AppImage needs FUSE to start. Install it (`sudo apt install fuse3` on Debian/Ubuntu, `fuse3` on other distributions too), or start it with `./HydraFlasher-*.AppImage --appimage-extract-and-run`, which needs no FUSE.
+
+**No desktop notification when a job ends**
+Notifications only appear while the HydraFlasher window isn't focused, and not for a successful probe. Check that they're on in [settings](Settings); on Linux the settings page says `needs notify-send (libnotify)` when that program is missing.
+
 **Desktop notifications stay on screen**
 Also the 1.0.0 AppImage: its notifications never closed by themselves. Newer versions close them after 6 seconds. Notifications can be switched off in [settings](Settings).
 

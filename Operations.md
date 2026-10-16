@@ -45,6 +45,10 @@ Before writing you confirm the image and the target. If the image size doesn't m
 - **image too big:** truncate it to the chip size and save a copy as `<name>_truncated.bin`;
 - **image too small:** pad it with `0xFF` up to the chip size and save a copy as `<name>_padded.bin`.
 
+## File dialogs
+
+On Linux, HydraFlasher opens your desktop's file dialog: KDE's on Plasma (kdialog), otherwise GNOME's (zenity), and its own when neither is installed. The images filter is preselected, and **All files** is in the file-type list. While the dialog is open, the HydraFlasher window keeps showing the sockets but ignores clicks.
+
 ## Drag and drop
 
 Instead of using the file dialog, drag an image file from your file manager onto the window:

@@ -43,7 +43,7 @@ The chips in the sockets aren't touched. Updating isn't possible while jobs run 
 
 | Setting | What it does |
 | --- | --- |
-| **notifications** | Desktop notifications when a job ends. Needs the optional `plyer` package. |
+| **notifications** | A desktop notification when a job ends; it closes by itself after 6 seconds. A probe only notifies when it fails. On Linux it needs `notify-send` (package `libnotify-bin` or `libnotify`), on Windows the optional `plyer` package (included in the downloads). |
 | **drag and drop** | Shows whether [drag and drop](Operations#drag-and-drop) is available (it needs the optional `tkinterdnd2` package). |
 | **chip IDs** · forget | Forgets the chip types learned from probes (see [Chip Detection](Chip-Detection)). Inserted chips are identified again with a probe. |
 | **time estimates** · reset | Forgets how long your jobs took, so the [time left](Getting-Started#status-line-and-log) estimate starts over. |

@@ -17,6 +17,12 @@ The Pico isn't detected. Check the cable (some cables are charge-only), and chec
 **Dropping a file on the window does nothing**
 Drag and drop needs the optional `tkinterdnd2` package: `pip install tkinterdnd2`, then restart HydraFlasher. When it works, the socket header reads `drop an image to write`.
 
+**Buttons that open a file (write, verify, read, firmware from file…) do nothing**
+A bug in the 1.0.0 AppImage: the system's file dialog (kdialog) couldn't start inside it. Update to a newer AppImage. Until then, drag the file onto a socket card or the log instead.
+
+**Desktop notifications stay on screen**
+Also the 1.0.0 AppImage: its notifications never closed by themselves. Newer versions close them after 6 seconds. Notifications can be switched off in [settings](Settings).
+
 **All three LEDs on the Pico stay lit**
 The LEDs are still wired to GP11 to GP13, where older firmware had them. Those pins are chip selects now; move the LEDs to GP16 / GP17 / GP18 (see [Updating from older firmware](Installation#updating-from-older-firmware)).
 

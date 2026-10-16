@@ -83,4 +83,4 @@ Older HydraFlasher firmware had six chip selects (CS0 to CS5) and the LEDs on **
 
 The app works with both: it asks the Pico how many chip selects it has and uses the right broadcast. With the old firmware, sockets beyond CS5 show `no CS line in firmware`.
 
-The firmware uses its own USB vendor ID (`0xCAFE`), so HydraFlasher finds and selects the right serial port automatically.
+The firmware names itself "HydraFlasher" over USB, so HydraFlasher finds and selects the right serial port automatically. Since firmware 1.3 it uses Raspberry Pi's USB ID for Pico serial devices (`2E8A:000A`) with a serial number unique to each Pico; older firmware used `CAFE:4001` and the same serial number on every board. After updating to 1.3, Windows gives the Pico a new COM port number once.

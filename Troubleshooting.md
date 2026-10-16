@@ -18,7 +18,7 @@ The Pico isn't detected. Check the cable (some cables are charge-only), and chec
 Drag and drop needs the optional `tkinterdnd2` package: `pip install tkinterdnd2`, then restart HydraFlasher. When it works, the socket header reads `drop an image to write`.
 
 **Buttons that open a file (write, verify, read, firmware from file…) do nothing**
-A bug in the 1.0.0 AppImage: the system's file dialog (kdialog) couldn't start inside it. Update to a newer AppImage. Until then, drag the file onto a socket card or the log instead.
+A bug in the 1.0.0 AppImage: the system's file dialog (kdialog) couldn't start inside it. Fixed in 1.1.0: [download it](https://github.com/Waffelo/HydraFlasher/releases/latest). With 1.0.0, drag the file onto a socket card or the log instead.
 
 **The AppImage doesn't start (`fuse: failed to exec fusermount`, `Cannot mount AppImage`)**
 An AppImage needs FUSE to start. Install it (`sudo apt install fuse3` on Debian/Ubuntu, `fuse3` on other distributions too), or start it with `./HydraFlasher-*.AppImage --appimage-extract-and-run`, which needs no FUSE.
@@ -27,7 +27,7 @@ An AppImage needs FUSE to start. Install it (`sudo apt install fuse3` on Debian/
 Notifications (and the highlighted taskbar entry) only appear while the HydraFlasher window isn't focused, and not for a successful probe. Check that they're on in [settings](Settings); on Linux the settings page says `needs notify-send (libnotify)` when that program is missing.
 
 **Desktop notifications stay on screen**
-Also the 1.0.0 AppImage: its notifications never closed by themselves. Newer versions close them after 6 seconds. Notifications can be switched off in [settings](Settings).
+Also the 1.0.0 AppImage: its notifications never closed by themselves. Fixed in 1.1.0, which closes them after 6 seconds. Notifications can be switched off in [settings](Settings).
 
 **All three LEDs on the Pico stay lit**
 The LEDs are still wired to GP11 to GP13, where older firmware had them. Those pins are chip selects now; move the LEDs to GP16 / GP17 / GP18 (see [Updating from older firmware](Installation#updating-from-older-firmware)).
@@ -94,6 +94,9 @@ Detecting the sockets needs firmware 1.2 or newer: install it from the [settings
 Check **status LEDs** on the [settings page](Settings#hardware), and that the LEDs are wired to GP16 / GP17 / GP18 (see [Pinout](Reference#pinout)).
 
 ## Firmware updates
+
+**After a firmware update with app 1.0.0, the Pico isn't found again**
+Firmware 1.3 has a new USB ID, which app 1.0.0 doesn't look for while the Pico restarts. The update itself worked: restart the app, or better, update the app to 1.1.0.
 
 **`… doesn't match the checksum GitHub lists for it (damaged download?) – not installed`**
 The downloaded firmware differs from the file in the release: the download was damaged or altered on the way. Nothing was copied to the Pico. Try **latest** again; if it keeps failing, download the `.uf2` from the [release page](https://github.com/Waffelo/HydraFlasher/releases) and use **from file…**.

@@ -42,8 +42,10 @@ Flashes an image to the chip. The steps for one socket:
 
 Before writing you confirm the image and the target. If the image size doesn't match the chip, HydraFlasher offers to fix it. Your original file is never changed:
 
-- **image too big:** truncate it to the chip size and save a copy as `<name>_truncated.bin`;
-- **image too small:** pad it with `0xFF` up to the chip size and save a copy as `<name>_padded.bin`.
+- **image too big:** truncate it to the chip size;
+- **image too small:** pad it with `0xFF` up to the chip size.
+
+Either way HydraFlasher writes a temporary copy (`<name>_truncated.bin` or `<name>_padded.bin`, in your system's temp folder) and deletes it once the queue is done, so nothing is left next to your image. To verify later, pick the original image again: verify offers the same padding.
 
 ## File dialogs
 

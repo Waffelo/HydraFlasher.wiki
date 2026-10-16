@@ -71,7 +71,7 @@ When the job's turn came, the socket was empty or held a chip of a different siz
 1. Write the chip again.
 2. Lower the **speed** (for example 8M). Long wires and adapters limit the SPI clock.
 3. Reseat the chip and check the socket's contacts.
-4. Make sure you verify against the image you wrote (a `_padded` or `_truncated` copy, if one was made).
+4. Make sure you verify against the image you wrote. If it was padded or truncated, pick the same original: verify pads or truncates it the same way.
 
 **A write was stopped or failed halfway**
 The chip is partially programmed. Write it again.

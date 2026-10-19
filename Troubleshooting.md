@@ -24,7 +24,7 @@ A bug in the 1.0.0 AppImage: the system's file dialog (kdialog) couldn't start i
 An AppImage needs FUSE to start. Install it (`sudo apt install fuse3` on Debian/Ubuntu, `fuse3` on other distributions too), or start it with `./HydraFlasher-*.AppImage --appimage-extract-and-run`, which needs no FUSE.
 
 **No desktop notification when a job ends**
-Notifications (and the highlighted taskbar entry) only appear while the HydraFlasher window isn't focused, and not for a successful probe. Check that they're on in [settings](Settings); on Linux the settings page says `needs notify-send (libnotify)` when that program is missing.
+Notifications (and the highlighted taskbar entry) only appear while the HydraFlasher window isn't focused, not for a successful probe, and with queued jobs only once the last one is done. Check that they're on in [settings](Settings); on Linux the settings page says `needs notify-send (libnotify)` when that program is missing.
 
 **Desktop notifications stay on screen**
 Also the 1.0.0 AppImage: its notifications never closed by themselves. Fixed in 1.1.0, which closes them after 6 seconds. Notifications can be switched off in [settings](Settings).

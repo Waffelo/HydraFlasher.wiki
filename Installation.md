@@ -60,6 +60,8 @@ cd firmware
 
 **Without building:** once the Pico runs HydraFlasher firmware, the app updates it for you: [settings](Settings#updating-the-firmware) → **latest** installs the newest release from GitHub. A blank Pico shows up as the `RPI-RP2` drive by itself; a Pico with other or older firmware does when you hold its **BOOTSEL** button while plugging it in. HydraFlasher notices the drive (`A Pico in bootloader mode (RPI-RP2) is plugged in`), and [settings](Settings#updating-the-firmware) → **latest** or **from file…** installs the firmware on it. Copying the `.uf2` onto the drive yourself works too.
 
+Each firmware release also has a `…-NOTICE.txt`: the licenses of the Pico SDK, TinyUSB and newlib code built into the `.uf2`. The firmware itself is GPLv3.
+
 ### Pinout
 
 ![Pico pinout: SPI, chip selects, LEDs, 3V3 and GND](pinout.png)

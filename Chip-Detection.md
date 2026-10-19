@@ -22,7 +22,7 @@ It only learns from probes **without** a chip override. With an override, flashp
 
 A chip whose type HydraFlasher hasn't learned yet shows as `unknown <JEDEC ID>` with "probe to identify". You don't need to do anything:
 
-1. If a chip override is set, it's reset to Auto-detect, since an override would stop flashprog from recognising the new chip.
+1. If a chip override is set, it's reset to Auto-detect, since an override would stop flashprog from recognizing the new chip.
 2. An **identify** probe runs automatically on that socket. If jobs are queued, it runs first, in the next pause between jobs.
 3. The card then shows the real chip name, and the name is remembered.
 

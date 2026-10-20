@@ -78,6 +78,9 @@ The chip is partially programmed. Write it again.
 
 ## Sockets and LEDs
 
+**Every card shows `unknown <JEDEC ID>` (for example `unknown EF4019`) after updating flashprog**
+flashprog 1.6 words its probe results differently, and HydraFlasher 1.1.0 and older don't understand the new wording, so no chip gets a name. Fixed in the next HydraFlasher version (or a current checkout). Until then, keep flashprog 1.5 or older.
+
 **Chips seem to be inserted and removed on their own**
 The live scan reads garbled IDs, usually because of long wires or a loose adapter. Lower **live scan → at** on the [settings page](Settings#hardware) (for example to 2M), or turn the scan off.
 
